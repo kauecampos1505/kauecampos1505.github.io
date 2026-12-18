@@ -3,7 +3,7 @@
 <title>Conversa — Kauê Cerqueira Martins Campos</title><link rel="stylesheet" href="conversa.css"></head><body>
 <header><div class="wrap bar">
 <div class="brand"><span class="dot"></span>Kauê Cerqueira Martins Campos</div>
-<nav><a href="index.html">Início</a><a href="pampinea.html">Pampinea</a><a href="quantum-forge.html">Quantum Forge</a><a href="conversa.html" aria-current="page">Conversa</a><a href="https://github.com/kauecampos1505">GitHub</a></nav>
+<nav><a href="index.html">Início</a><a href="philomela.html">Philomela</a><a href="quantum-forge.html">Quantum Forge</a><a href="conversa.html" aria-current="page">Conversa</a><a href="https://github.com/kauecampos1505">GitHub</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -23,10 +23,10 @@
 </section>
 <section class="products"><h2>Programas</h2>
 <article class="card"><div class="card-head"><span class="num">01</span><span class="pill">Offline</span></div>
-<h3>Pampinea</h3><p class="tag">A inteligência formada pelas suas histórias.</p>
+<h3>Philomela</h3><p class="tag">Tecida das suas histórias.</p>
 <p class="say">Peça. Treine. Converse.</p>
 <p class="spec"><b>Treina</b> do zero e sobre modelos prontos · <b>Roda</b> offline · <b>Baixa</b> só com a sua permissão</p>
-<a class="btn" href="pampinea.html">Conhecer e baixar →</a></article>
+<a class="btn" href="philomela.html">Conhecer e baixar →</a></article>
 <article class="card"><div class="card-head"><span class="num">02</span><span class="pill">Sem fila</span></div>
 <h3>Quantum Forge</h3><p class="tag">O laboratório quântico no seu computador.</p>
 <p class="say">Prototipe. Teste. Valide. No seu computador.</p>
@@ -43,11 +43,11 @@
 <div class="foot"><span>© Kauê Cerqueira Martins Campos</span><span>Feira de Santana, Bahia</span><a href="https://github.com/kauecampos1505">github.com/kauecampos1505</a></div></div></footer>
 <script>
 const answers={
-"Treinar um modelo do zero":"Pampinea monta a receita, treina no seu computador e conversa durante o treino, sem atrapalhar.",
-"Treinar sobre um modelo pronto":"Pampinea treina sobre o modelo pronto, com o seu consentimento, e mede antes e depois.",
+"Treinar um modelo do zero":"Philomela monta a receita, treina no seu computador e conversa durante o treino, sem atrapalhar.",
+"Treinar sobre um modelo pronto":"Philomela treina sobre o modelo pronto, com o seu consentimento, e mede antes e depois.",
 "Simular um circuito quântico":"Quantum Forge simula no seu computador, sem fila e sem conta, com o estado vivo em 3D.",
-"Ler um artigo e responder com citação":"Pampinea lê o artigo e responde citando o trecho. Se não estiver lá, diz que não está.",
-"Quantizar um modelo sem perder o número":"Pampinea quantiza medindo o erro. O número aparece antes da promessa."};
+"Ler um artigo e responder com citação":"Philomela lê o artigo e responde citando o trecho. Se não estiver lá, diz que não está.",
+"Quantizar um modelo sem perder o número":"Philomela quantiza medindo o erro. O número aparece antes da promessa."};
 document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
 document.getElementById("ask").textContent=b.dataset.q;
 document.getElementById("answer").textContent=answers[b.dataset.q]||"";

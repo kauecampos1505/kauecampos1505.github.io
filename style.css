@@ -112,14 +112,14 @@ footer a:hover{border-bottom-color:#fff}
 .footcols a,.footcols span{display:block;font-size:16px;margin-bottom:10px;color:#fff}
 @media(max-width:760px){.footcols{grid-template-columns:1fr}}
 
-/* Melhora 18 dez: prova em preto e branco, cor real ao passar o cursor */
+/* Prova em preto e branco */
 header{position:sticky;top:0;background:var(--paper);z-index:10}
 .strip{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 40px;font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .strip span::before{content:"■";font-size:8px;margin-right:12px;vertical-align:2px;color:var(--ink)}
 .hint{font-size:17px;font-style:italic;color:var(--grey)}
 .proof{box-shadow:0 24px 60px rgba(13,13,13,.08)}
 .proof img{filter:grayscale(1) contrast(1.04);transition:filter .45s ease}
-.proof:hover img,.proof:focus-within img{filter:none}
+/* Preto e branco: sem revelação de cor. */
 .proof figcaption b{color:var(--ink)}
 .product{transition:background .3s ease}
 .product:hover{background:#f4f4f1}
