@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Conversa: peça em palavras e veja os programas de Kauê Cerqueira Martins Campos responderem, no seu computador e sem nuvem."><meta name="author" content="Kauê Cerqueira Martins Campos"><meta name="theme-color" content="#0d0d0d"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230d0d0d%27/%3E%3C/svg%3E">
+<title>Conversa — Kauê Cerqueira Martins Campos</title><link rel="stylesheet" href="conversa.css"></head><body>
+<header><div class="wrap bar">
+<div class="brand"><span class="dot"></span>Kauê Cerqueira Martins Campos</div>
+<nav><a href="index.html">Início</a><a href="pampinea.html">Pampinea</a><a href="quantum-forge.html">Quantum Forge</a><a href="conversa.html" aria-current="page">Conversa</a><a href="https://github.com/kauecampos1505">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<p class="kicker">Conversa · No seu computador · Sem nuvem</p>
+<h1>Peça em palavras.<br><em>Veja o programa responder.</em></h1>
+<p class="lede">Esta aba mostra o gesto dos dois programas: pedir em linguagem simples, sem conta e sem fila. Toque numa sugestão.</p>
+<div class="composer">
+<p class="ask" id="ask">Peça um modelo para o meu trabalho…</p>
+<div class="composer-row"><button class="chip" data-q="Treinar um modelo do zero">Treinar do zero</button><button class="chip" data-q="Treinar sobre um modelo pronto">Sobre um modelo pronto</button><span class="send" aria-hidden="true">↑</span></div>
+<p class="answer" id="answer" aria-live="polite">Demonstração desta página. O programa de verdade roda no seu computador.</p>
+</div>
+<div class="suggest">
+<button data-q="Simular um circuito quântico">Simular um circuito quântico</button>
+<button data-q="Ler um artigo e responder com citação">Ler um artigo com citação</button>
+<button data-q="Quantizar um modelo sem perder o número">Quantizar sem perder o número</button>
+</div>
+</section>
+<section class="products"><h2>Programas</h2>
+<article class="card"><div class="card-head"><span class="num">01</span><span class="pill">Offline</span></div>
+<h3>Pampinea</h3><p class="tag">A inteligência formada pelas suas histórias.</p>
+<p class="say">Peça. Treine. Converse.</p>
+<p class="spec"><b>Treina</b> do zero e sobre modelos prontos · <b>Roda</b> offline · <b>Baixa</b> só com a sua permissão</p>
+<a class="btn" href="pampinea.html">Conhecer e baixar →</a></article>
+<article class="card"><div class="card-head"><span class="num">02</span><span class="pill">Sem fila</span></div>
+<h3>Quantum Forge</h3><p class="tag">O laboratório quântico no seu computador.</p>
+<p class="say">Prototipe. Teste. Valide. No seu computador.</p>
+<p class="spec"><b>Simula</b> circuitos quânticos · <b>Mostra</b> o estado vivo em 3D · <b>Sem</b> conta, sem teatro</p>
+<a class="btn" href="quantum-forge.html">Conhecer e baixar →</a></article>
+</section>
+<section class="method"><h2>Método</h2><div class="steps">
+<div><span>01</span><h3>Medir.</h3><p>Número antes de promessa.</p></div>
+<div><span>02</span><h3>Encolher.</h3><p>O problema cabe na máquina comum.</p></div>
+<div><span>03</span><h3>Declarar.</h3><p>Limite dito em voz alta.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p class="big">Inteligência que mora <em>na sua máquina.</em></p>
+<div class="foot"><span>© Kauê Cerqueira Martins Campos</span><span>Feira de Santana, Bahia</span><a href="https://github.com/kauecampos1505">github.com/kauecampos1505</a></div></div></footer>
+<script>
+const answers={
+"Treinar um modelo do zero":"Pampinea monta a receita, treina no seu computador e conversa durante o treino, sem atrapalhar.",
+"Treinar sobre um modelo pronto":"Pampinea treina sobre o modelo pronto, com o seu consentimento, e mede antes e depois.",
+"Simular um circuito quântico":"Quantum Forge simula no seu computador, sem fila e sem conta, com o estado vivo em 3D.",
+"Ler um artigo e responder com citação":"Pampinea lê o artigo e responde citando o trecho. Se não estiver lá, diz que não está.",
+"Quantizar um modelo sem perder o número":"Pampinea quantiza medindo o erro. O número aparece antes da promessa."};
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
+document.getElementById("ask").textContent=b.dataset.q;
+document.getElementById("answer").textContent=answers[b.dataset.q]||"";
+}));
+</script>
+</body></html>
