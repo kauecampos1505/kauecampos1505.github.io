@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — Accessibility (basic level, declared) — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header><div class="nav">
+  <a class="brand" href="../index.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../index.html#docs">← Dynamis Quantum · Documentation</a><a class="lang" href="accessibility.pt.html">pt-BR</a></nav>
+  <div class="head-cta"><a class="lang" href="accessibility.pt.html">pt-BR</a></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-accessibility-basic-level-declared">Dynamis Quantum — Accessibility (basic level, declared)</h1>
+<p>Author: Kauê Cerqueira Martins Campos. License: MIT. Portuguese version: <a href="accessibility.html">accessibility.pt-BR.md</a>.</p>
+<p>This page states exactly what accessibility work exists in the web dashboard (<code>python/qforge/static/</code>: <code>index.html</code>, <code>ask.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>ask.js</code>, <code>live.js</code>, <code>live3d.js</code>, copied to <code>apps/web/dist/</code> for the static site), how it was checked, and what has <strong>not</strong> been done. The short version: <strong>basic keyboard, focus, motion and contrast support, verified by automated static/CSS/server checks — not a WCAG 2.2 AA audit, not a screen-reader test, and not yet seen in a real browser by human eyes.</strong> Anyone claiming more than that for this interface today would be inventing it.</p>
+<p>Status at the time of writing (2026-12-12): v0.1.0 is in development and not released. The dashboard has still never had a real-browser screenshot/click-through; the checklist for that pass is <span class="extref">visual-verification-checklist.md</span> and it is a pre-launch step, not a done step.</p>
+<h2 id="what-was-implemented-pre-launch-item-7-2026-12-12">What was implemented (pre-launch item 7, 2026-12-12)</h2>
+<ul><li><strong>Visible keyboard focus.</strong> <code>:focus-visible</code> draws a 3 px accent outline with a 2 px offset on every interactive element (links, buttons, inputs, selects, textareas, checkboxes, skip link). There is no <code>outline: none</code> anywhere. The accent is 7.49:1 on the page background and 6.85:1 on panels, so the indicator itself clears the 3:1 non-text threshold, including next to the accent-filled primary button (the offset separates outline from button fill).</li><li><strong>Skip link</strong> (&quot;Skip to main content&quot;) as the first tab stop on both pages, visible when focused, targeting <code>&lt;main id=&quot;main&quot; tabindex=&quot;-1&quot;&gt;</code>.</li><li><strong>Reduced motion.</strong> <code>@media (prefers-reduced-motion: reduce)</code> disables animations, transitions and smooth scrolling. The dashboard currently ships no animation or transition at all; the rule keeps it that way for people who ask the OS for reduced motion, and the test suite fails if an unguarded <code>animation:</code>/<code>transition:</code>/<code>@keyframes</code> appears.</li><li><strong>Forced colours</strong> (Windows High Contrast): focus outline uses <code>Highlight</code>, controls get explicit <code>ButtonText</code> borders, and probability-bar fills stay visible.</li><li><strong>Contrast, calculated from the CSS colour values</strong> (WCAG relative luminance formula; ratios below). Text pairs all clear 4.5:1 (WCAG AA for normal text). Two real failures were found and fixed: the Ask error colour and the boundary of interactive controls.</li><li><strong>Real controls, logical tab order.</strong> Every action is a real <code>&lt;button&gt;</code> or <code>&lt;a href&gt;</code>; there are no clickable <code>&lt;div&gt;</code>s, no inline <code>onclick</code>, and no positive <code>tabindex</code>, so tab order is the document order and focus is never trapped. Chip/nav targets were padded up (chips ≥ 32 px tall).</li><li><strong>Labels.</strong> Every input/select/textarea has a programmatic label (<code>&lt;label for&gt;</code>, a wrapping <code>&lt;label&gt;</code>, or <code>aria-label</code>) — including the Ask question box, which previously relied on its placeholder alone. Placeholder text uses the measured muted colour at full opacity instead of the browser&#x27;s faded default. The logo image carries <code>alt=&quot;Dynamis Quantum logo&quot;</code> on both pages.</li><li><strong>Landmarks and headings.</strong> <code>header</code>, <code>nav</code> (labelled &quot;Primary&quot;, current page marked <code>aria-current=&quot;page&quot;</code>), one <code>main</code>, and a <code>footer</code> outside <code>main</code> (contentinfo). Exactly one <code>&lt;h1&gt;</code> per page; heading levels never skip. Panels are labelled regions.</li><li><strong>Dynamic results are announced.</strong> The server status and the simulation status are <code>role=&quot;status&quot;</code>; each panel&#x27;s result container is <code>aria-live=&quot;polite&quot;</code>, so completing a run is announced without moving focus. The Ask conversation is a <code>role=&quot;log&quot;</code> live region; guided examples are a labelled group.</li><li><strong>Text alternatives for drawings.</strong> The circuit-diagram and Bloch-sphere SVGs are <code>role=&quot;img&quot;</code> with labels naming qubit/gate counts and the polar angle (the phase limitation is also stated as text). The variational and QKD canvases are <code>role=&quot;img&quot;</code> whose labels are updated with the actual numbers (iterations/min/max/ final; cutoff and your distance), and the same numbers appear as text beside them. The pulse drawing points at its schedule table as the text equivalent. Decorative probability/bond bars are <code>aria-hidden</code> because the value is already adjacent text. Generated table headers use <code>scope=&quot;col&quot;</code>.</li><li><strong>Language.</strong> Both pages declare <code>&lt;html lang=&quot;en&quot;&gt;</code>. On the Ask page, switching the language selector (or arriving with <code>?lang=pt</code>) now also switches the document language to <code>pt-BR</code>, so assistive technology pronounces templates and answers correctly. The page chrome itself is still English — see limits.</li><li><code>color-scheme: dark</code> is declared so scrollbars and native form controls match the theme.</li></ul>
+<h2 id="measured-contrast-ratios-calculated-not-eyeballed">Measured contrast ratios (calculated, not eyeballed)</h2>
+<p>Computed from the hex values in <code>styles.css</code> with the WCAG 2.x relative-luminance formula, and re-checked on every test run by <code>tests/test_accessibility.py</code>. &quot;Before&quot; is the value before 2026-12-12 where a pair changed.</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Threshold</th><th scope="col">Verdict</th></tr></thead><tbody><tr><td>Body text <code>#e6edf3</code> on background <code>#0d1117</code></td><td>16.02:1</td><td>4.5:1 text</td><td>pass</td></tr><tr><td>Panel text on <code>#161b22</code> / on <code>#1c2330</code></td><td>14.64:1 / 13.34:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Muted text <code>#8b949e</code> on background / panel / raised</td><td>6.15:1 / 5.62:1 / 5.12:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Accent links <code>#58a6ff</code> on background / panel / raised</td><td>7.49:1 / 6.85:1 / 6.24:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Primary-button label (background colour on accent)</td><td>7.49:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>OK green <code>#3fb950</code> on panel / raised</td><td>6.81:1 / 6.20:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Warning amber <code>#d29922</code> on panel / raised</td><td>6.85:1 / 6.24:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Error red <code>#f85149</code> on background / panel / raised</td><td>5.65:1 / 5.16:1 / 4.70:1</td><td>4.5:1</td><td>pass</td></tr><tr><td>Ask error text: was <code>#b00020</code> on background</td><td><strong>2.58:1 → 5.65:1</strong></td><td>4.5:1</td><td>was fail, fixed</td></tr><tr><td>Control boundaries: was <code>#2d333b</code> on background / panel / raised</td><td><strong>1.49 / 1.36 / 1.24:1 → <code>#7d8590</code> at 5.07 / 4.64 / 4.23:1</strong></td><td>3:1 non-text</td><td>was fail, fixed</td></tr><tr><td>Focus outline / probability-bar fill (accent on background)</td><td>7.49:1</td><td>3:1 non-text</td><td>pass</td></tr><tr><td>Chart frames and Bloch axes: was <code>#2d333b</code></td><td><strong>1.49:1 → <code>#7d8590</code> at 5.07:1</strong> on background</td><td>3:1 non-text</td><td>was fail, fixed</td></tr></tbody></table></div>
+<p>Notes: the subtle <code>#2d333b</code> border remains for decorative panel edges only — it no longer identifies any control. Disabled download buttons are dimmed (opacity 0.7, raised from 0.55); inactive components are exempt from WCAG contrast minimums, and the text beside them states plainly that v0.1.0 is not published yet. The pulse-view SVG is drawn by the pulse module on a white surface; its internal colours are not covered by the table above and are part of the pending visual pass.</p>
+<h2 id="live-stage-in-3d-visual-round-2026-12-13">Live stage in 3D (visual round, 2026-12-13)</h2>
+<ul><li>The live stage renders real 3D (hand-written WebGL 1 in <code>live3d.js</code>, no library, no CDN, offline): drag to orbit, scroll/pinch to zoom, double-click or the Reset/Front/Top buttons for camera presets. There is <strong>no auto-rotation</strong> and rendering is on demand (step, playback frame, camera move).</li><li><strong>Declared 2D fallback.</strong> The 3D/2D toggle is always visible; if WebGL is unavailable, the context is lost, or forced colours are active, the stage switches to the flat 2D canvas and a status line says so (EN/PT). Both views draw the same exact engine numbers; in aggregate mode (17–20 qubits) no Bloch arrow exists in either view because none was computed.</li><li><strong>Keyboard.</strong> With the stage focused, plain ←/→ still step gates (never stolen by the camera); Shift+arrows orbit, +/− zoom, 0 resets the view, Space plays/pauses, Home/End jump. The canvas <code>aria-label</code> carries the exact step readout (gate, top outcome, strongest link, mean purity, entropy), and the same text is visible under the stage.</li><li><strong>Reduced motion</strong> disables camera inertia and the birth animation; <strong>forced colours</strong> forces the 2D view. DOM labels (qN · P(1)) are <code>aria-hidden</code> because the numbers are in the readout text. Frame cost is measured and shown in the panel (fps, 3D render ms, DPR scale); resolution/detail degrade automatically and the degradation is declared in that line.</li><li>Verified by a served Playwright click-through (headless Chromium + SwiftShader software GL, real local API): Bell/GHZ detail, 18-qubit aggregate, play/step/scrub/angle slider, drag orbit + reset, keyboard step vs Shift-orbit, 3D↔2D toggle, EN/PT, zero page errors. That is still not a screen-reader test or a WCAG audit, and frame numbers from software GL are not the author&#x27;s laptop.</li></ul>
+<h2 id="how-this-was-checked-and-the-level-that-means">How this was checked (and the level that means)</h2>
+<p>Automated, without a browser — <code>tests/test_accessibility.py</code> (36 tests) plus <code>node --check</code> on both JS files:</p>
+<ul><li>CSS analysis: focus-visible rule present, no <code>outline: none</code>, reduced-motion and forced-colours blocks present, no unguarded animation/transition/keyframes.</li><li>Contrast: every pair in the table recomputed from the CSS variables and asserted against 4.5:1 (text) / 3:1 (non-text).</li><li>Static DOM: unique ids, every <code>label[for]</code> resolves, every control labelled, every image has alt text, one <code>&lt;h1&gt;</code>, no heading-level skips, skip link + landmarks + <code>aria-current</code>, live regions and canvas alternatives present, no positive tabindex, no inline click handlers.</li><li>JS hooks: decorative bars hidden from assistive tech, table header scope, SVG roles/labels, canvas labels carrying numbers, Ask document-language switching.</li><li>Served level: the real dashboard server is started on an ephemeral port; <code>/</code>, <code>/ask.html</code>, the CSS/JS assets return 200, and the endpoints the UI calls (<code>/api/health</code>, <code>POST /api/simulate</code> with a Bell circuit) answer as the UI expects.</li><li><code>apps/web/dist/</code> copies are asserted identical to the sources (modulo the build script&#x27;s path rewrite), so the static site cannot silently lag.</li></ul>
+<p>That is server/API/static-DOM/CSS-analysis level verification. It proves the declared rules and colour math; it does not prove what anything looks like.</p>
+<h2 id="what-has-not-been-done-declared-limits">What has NOT been done (declared limits)</h2>
+<ul><li><strong>No real-browser visual verification yet.</strong> No screenshot, no click-through, no human eyes on the running interface — including the author&#x27;s. Layout breakage, overlap, focus visibility in practice and error/loading/empty states are unvalidated visually. <span class="extref">visual-verification-checklist.md</span> is the prepared pass; it must happen before launch.</li><li><strong>No WCAG 2.2 AA audit.</strong> No axe/pa11y run, no manual audit against every success criterion. Do not describe this interface as &quot;WCAG AA compliant&quot; — the honest claim is the list above.</li><li><strong>No screen-reader testing</strong> (NVDA/JAWS/VoiceOver/Orca). Live regions and labels are implemented to spec-shaped patterns, but announcement behaviour in a real reader is unverified, and the result containers may prove too chatty or too quiet in practice.</li><li><strong>Dark theme only.</strong> <code>prefers-color-scheme: light</code> is not honoured; there is no light theme and no theme toggle. Canvas/SVG drawing colours are hardcoded for the dark surfaces.</li><li><strong>UI language is English.</strong> Ask templates/answers switch EN/PT and the document language follows, but buttons, panels, labels and honest-limits boxes are English-only. Full UI i18n is future work, not a hidden feature.</li><li><strong>Zoom/reflow is reasoned, not observed.</strong> The layout collapses to one column under 900 px, forms wrap under 560 px, tables and diagrams scroll horizontally — by CSS construction. 200%/400% zoom and 320 px reflow still need the visual pass.</li><li>The Tauri desktop shell has never been built or run, so nothing here says anything about its accessibility.</li></ul>
+<h2 id="run-it-and-check-it-yourself">Run it and check it yourself</h2>
+<pre><code># Dashboard (local server, binds 127.0.0.1):
+.venv/bin/python -m qforge.dashboard --port 8000
+# then open [127.0.0.1:8000] and [127.0.0.1:8000]
+# (or, with the CLI built: ./target/release/qforge dashboard)
+
+# Automated accessibility checks (no browser needed):
+.venv/bin/python -m pytest tests/test_accessibility.py -q
+node --check python/qforge/static/app.js
+node --check python/qforge/static/ask.js</code></pre>
+<p>Keyboard-only smoke test worth doing by hand: Tab from the top — skip link first, then nav, then the Ask box; every stop shows the accent outline; Enter on the skip link lands in the main content; no stop is invisible and focus is never trapped.</p></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · MIT license</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · preview, not a release · limits declared</p>
+</div></footer>
+</body>
+</html>

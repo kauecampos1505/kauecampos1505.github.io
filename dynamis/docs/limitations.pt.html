@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — Limites — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="nav">
+  <a class="brand" href="../pt.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../pt.html#docs">← Dynamis Quantum · Documentação</a><a class="lang" href="limitations.html">EN</a></nav>
+  <div class="head-cta"><a class="lang" href="limitations.html">EN</a></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-limites">Dynamis Quantum — Limites</h1>
+<p>Autor: Kauê Cerqueira Martins Campos. Licença: MIT. Versão em inglês: <a href="limitations.pt.html">limitations.md</a>.</p>
+<p>Esta página diz o que o Dynamis Quantum <strong>não</strong> faz, onde cada método para e como ele se comporta no teto. Todo número aqui é um resultado medido registrado neste repositório (README / CHANGELOG, com as condições da medição) ou uma fórmula de memória — fórmulas são rotuladas como fórmulas, estimativas como estimativas. Nada aqui é promessa sobre a sua máquina.</p>
+<p>Estado na data de escrita (2026-12-12): a v0.1.0 está em desenvolvimento e <strong>não foi lançada</strong>. Nada está publicado em lugar nenhum: sem pacote no PyPI (o nome <code>qforge</code> no PyPI pertence a um projeto sem relação, verificado em 2026-12-12), sem release para baixar, sem repositório público. O canal de download pretendido é o site do projeto, que ainda não existe; o GitHub é o canal de anúncio/vitrine, e só com a permissão do autor.</p>
+<h2 id="o-teto-da-f-sica-que-ningu-m-escapa">O teto da física que ninguém escapa</h2>
+<p>Simulação exata de um circuito arbitrário é exponencial. Um vetor de estado guarda <code>2^n</code> amplitudes complexas (16 bytes cada em precisão dupla), logo a memória é <code>16 * 2^n</code> bytes — uma fórmula, não um benchmark. Em n = 30 são 16 GiB; em n = 50, cerca de 16 PiB. Nenhum método deste produto — e nenhum concorrente — simula exatamente, num laptop, circuitos arbitrários profundos e muito emaranhados de 50+ qubits. O que os métodos abaixo fazem é explorar estrutura (pouco emaranhamento, portas Clifford, poucos T, esparsidade, geometria). Quando a estrutura não existe, a resposta honesta é uma recusa com números — e é isso que o oracle e os motores produzem.</p>
+<h2 id="hardware-de-refer-ncia-dos-n-meros-medidos">Hardware de referência dos números medidos</h2>
+<p>A maioria das medições registradas neste repositório foi feita na VM de desenvolvimento: ~4 CPUs, 7,8 GiB de RAM (o alvo de projeto é um laptop comum de 8 GB, só CPU — GPU nunca é requisito). Tempos numa VM compartilhada/carregada derivam; onde isso importou, o CHANGELOG registra a deriva em vez de escondê-la. Um número medido aqui é evidência sobre esta máquina e esta build, não garantia sobre a sua.</p>
+<h2 id="tetos-por-m-todo">Tetos por método</h2>
+<p>O motor reporta 15 métodos de simulação (<code>methods_json()</code> em <code>crates/qforge-core/src/lib.rs</code>): <code>statevector</code>, <code>mps</code>, <code>stabilizer</code>, <code>density_matrix</code>, <code>pauli</code>, <code>sparse</code>, <code>peps</code>, <code>peps_bp</code>, <code>peps_gpeps</code>, <code>peps_mp_bp</code>, <code>ooc</code>, <code>hybrid_sf</code>, <code>mcwf</code>, <code>dd</code>, <code>hsmpo</code>. Caminhos só de amplitude (<code>zx_rank</code>, contração fatiada) não são métodos de <code>simulate()</code>.</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Método</th><th scope="col">Teto</th><th scope="col">O que limita / evidência medida</th></tr></thead><tbody><tr><td><code>statevector</code> (exato)</td><td>30 qubits exigem 16 GiB (fórmula <code>16 * 2^n</code> B); numa máquina de 8 GiB a fórmula dá n = 29 em 8 GiB antes de qualquer overhead</td><td>Memória. O número de 30 qubits é propriedade de hardware de máquina de 16–32 GB, verificado pela fórmula, não rodando 30 qubits na VM de 7,8 GiB (ver <code>docs/api.md</code> §9).</td></tr><tr><td><code>mps</code></td><td>50–1000+ qubits <strong>só</strong> em circuitos de baixo emaranhamento (ex.: GHZ-120 com χ = 2 é teste invariante)</td><td>Dimensão de ligação χ. Circuito aleatório profundo explode o χ: Clifford aleatório de 20 qubits leva ~5,5 s com χ = 128 e 76 s em 12 camadas com truncagem pesada (erro de truncagem 9,7e2 — a resposta é dominada pela truncagem e diz isso).</td></tr><tr><td><code>stabilizer</code></td><td>Circuitos Clifford; porta não-Clifford é erro honesto, não aproximação</td><td>Conjunto de portas, depois tamanho do tableau. Amostragem em massa usa Pauli frames empacotados em colunas (64 shots por palavra <code>u64</code> por qubit; frames escalares só para lotes minúsculos), medido em <code>crates/qforge-core/examples/bulk_sample_bench.rs</code> (Clifford aleatório, 10 portas/qubit, mediana release: n=1000, 10000 shots 38,2 s frame escalar → 0,31 s empacotado; n=100, 10000 shots 1,00 s → 0,012 s); <strong>não há evidência</strong> neste repositório de escala QEC tipo Stim (dezenas de milhares de qubits, milhões de portas) — ver <a href="comparison.pt.html">comparison.pt-BR.md</a>.</td></tr><tr><td><code>density_matrix</code></td><td>~15 qubits em 16 GiB (fórmula <code>16 * 4^n</code> B); ~14 qubits em 4 GiB</td><td>Memória, quadrática no vetor de estado.</td></tr><tr><td><code>pauli</code> / SPD</td><td>Só valores esperados, nunca amostras; teto de 100.000 termos de Pauli por observável</td><td>Contagem de T / crescimento de termos. A propagação truncada (SPD) declara a massa descartada; massa descartada não é o erro (medido: massa 0,18 com erro 0,0 em n = 8). A escala de 127 qubits do paper do SPD <strong>não</strong> foi reproduzida aqui — escala máxima medida n = 30, só por escada de convergência, sem referência exata.</td></tr><tr><td><code>sparse</code></td><td>Exato enquanto o estado fica esparso; no modo truncado recusa/migra ao passar do orçamento de fidelidade declarado</td><td>Número de amplitudes guardadas. Ganho zero em circuito aleatório profundo provado no repo (n = 12, k = 64: ε = 6,81, fidelidade 0,0027; recusa na porta 16 com orçamento 0,01).</td></tr><tr><td><code>peps</code> (boundary-MPS)</td><td>Grades 2-D; exato medido (rank de fronteira R saturado) em R = 4 (3×3 L3), R = 8 (4×4 L3/L4), R = 16 (5×5 L3/L4), R = 32 (6×6 L4)</td><td>Rank de fronteira R e a norma da rede duplicada, que converge mais devagar e custa muito mais que a amplitude (norma 4×4 L4 ainda 2e-5–3,9e-4 fora em R = 32, 2,2–2,5 s). Só simple update: <strong>sem full update, sem CTMRG/VUMPS, sem fitting variacional de fronteira</strong>. Buffer único acima de 2^25 entradas (512 MiB) é recusado antes de alocar.</td></tr><tr><td><code>peps_bp</code> (BP-TN)</td><td>Opt-in, nunca default</td><td>Refutado como ganho: exato e empatado com boundary-MPS em L1/L2, quebra em L3 (não converge em 2 de 3 bitstrings, ~30% de erro relativo quando converge) onde o boundary-MPS segue exato. Ver <a href="refutations.pt.html">refutations.pt-BR.md</a>.</td></tr><tr><td><code>peps_gpeps</code></td><td>Opt-in, desencorajado</td><td>Refutado: 1,7× melhor num ponto medido, 250× pior noutro. Só gauge diagonal, não o gauge matricial da literatura.</td></tr><tr><td><code>peps_mp_bp</code> (estimador de Bethe)</td><td>Opt-in, com escopo</td><td>Em R fixo o erro de amplitude é muito menor, mas custa ~2,5× o convencional por amplitude e o convencional chega ao exato mais barato em toda grade de amplitude medida; ele ganha na norma. Em R = 1 é pior que o convencional (RMS relativo até 1e2–1e4 em algumas seeds) — use R ≥ 2. Não é BP-TN; sem ambientes fixed-point de MP-BP.</td></tr><tr><td><code>ooc</code> (out-of-core)</td><td>Vetor de estado derramado em disco; recusa antes de criar arquivos quando o veredito diz não</td><td>Velocidade de disco e tamanho de arquivo. As razões de lentidão registradas no README (17,9×/6,3×) são limites superiores de máquina quieta, não promessas; double buffering + prefetch não mostrou ganho mensurável na VM de desenvolvimento (1,14× / 0,93×).</td></tr><tr><td><code>hybrid_sf</code> (Schrödinger–Feynman)</td><td>Amplitudes exatas em 40+ qubits <strong>só</strong> em circuitos rasos/estruturados com corte barato (cadeia-44 em 3,19 s, cadeia-48 em 12,14 s, medidos)</td><td>Largura do corte. Circuito denso de 20 qubits perde ~4× para o statevector; denso 28 recusa. Amostrar em 40 qubits é caro (1000 shots, 46,5 s, medido).</td></tr><tr><td><code>mcwf</code> (trajetórias)</td><td>Depende do backend: esparso 60+ qubits em estados esparsos (GHZ-60, 100 trajetórias, 0,0018 s, medido), denso 30, MPS baixo emaranhamento, Pauli só observáveis</td><td>Número de trajetórias e variância do estimador. Esparso explícito em circuito que densifica é 20–40× <em>mais lento</em> que o denso (a promoção existe exatamente para isso). O unraveling projector é refutado (variância 1,1–6,4× maior em todo regime testado) e fica só para reprodução. O unraveling de difusão DO-QSD não está implementado.</td></tr><tr><td><code>dd</code> (diagrama de decisão)</td><td>Circuitos estruturados (QFT/aritmética/GHZ): GHZ-100 exato, estimativa de 963 KB de nós internados medida em teste unitário; teto duro de 1.000.000 de nós internados (~64 MiB), recusa nomeando ao passar</td><td>Número de nós. Exato, sem truncamento (grade de hash-consing de 1e-12 é a única aproximação). Circuitos aleatórios profundos explodem o diagrama e batem no teto — use <code>mps</code>/<code>sparse</code> aí.</td></tr><tr><td><code>hsmpo</code> (híbrido estabilizador–MPS)</td><td>Só valores esperados, regime misto (muito emaranhamento Clifford + magia moderada); medido exato em n = 40 em 311 ms (χ = 32, release, VM compartilhada carregada, 2026-12-17)</td><td>Teto de ligação (default χ = 64) com erro de truncagem / limite inferior de fidelidade declarados; sem probabilidades nem amostragem. Família de rotações de ângulo grande em toda camada satura a ligação e não ganha nada sobre o <code>mps</code> — fronteira declarada, ver <span class="extref">hsmpo.pt-BR.md</span>.</td></tr><tr><td>Lindblad (opt-in, não é método de <code>simulate()</code>)</td><td><strong>Teto duro n = 10, teto prático n = 8</strong>, impostos por recusa nomeando</td><td>Matriz de densidade densa <code>2^n × 2^n</code>. Escala medida (Heisenberg + T1, T = 1, dt = 0,01): n = 8 em 38 s, n = 9 em 189 s, n = 10 em 982 s. Sem H/L dependentes do tempo, sem dinâmica não-markoviana, sem trajetórias tensor-jump em escala. Sem painel no dashboard/Ask ainda.</td></tr><tr><td><code>zx_rank</code> (só amplitude)</td><td>Uma amplitude por chamada; recusa antes do trabalho exponencial quando a contagem de termos passa de <code>max_terms</code> (default 10^6, ou seja t ≲ 48)</td><td>Contagem de T. O caso 50 qubits / 1.400 T <strong>não</strong> foi reproduzido ponta a ponta: a simplificação é rápida (~0,2 s, t 1400 → 1066), mas o rank precisa de ~10^138 termos e recusa. Sem gadget rules / extração diagrama→tableau ainda.</td></tr><tr><td>Rydberg (módulo opt-in)</td><td>Teto default de 11 átomos dentro de orçamento de memória estimada de 512 MiB; 12 átomos exige elevar os dois explicitamente (medido n = 12: 18,5 s, 685 MiB de RSS de pico por segmento de pulso)</td><td>Diagonalização densa. Sem MPS em escala (sem dezenas/centenas de átomos — não simulado, não afirmado), sem ruído, sem amostragem, sem hardware real.</td></tr><tr><td>Fotônica (módulo opt-in)</td><td>Dimensão total limitada a 16384; vácuo squeezed de um modo só nas variáveis contínuas</td><td>Espaço de Fock truncado com corte declarado; beam splitter que empurraria fótons acima do corte é recusado, não truncado em silêncio. Sem motor de circuito CV multimodo.</td></tr></tbody></table></div>
+<h2 id="o-que-ele-n-o-faz-por-decis-o-ou-por-aus-ncia">O que ele não faz (por decisão ou por ausência)</h2>
+<ul><li><strong>OpenQASM 3 é um subconjunto declarado; QIR/pulso são subconjuntos de interop.</strong> O import despacha pelo cabeçalho: 2.x é o subconjunto histórico (bit-idêntico), 3.x cobre stdgates, portas do usuário, modificadores, broadcasting, medição no meio do circuito com feed-forward <code>if</code>/<code>else</code>, <code>reset</code>, atribuição clássica, <code>for</code> estático e <code>while</code> desenrolado até um limite declarado de 64 iterações terminando numa porta <code>check</code> que erra nomeando além dele (nunca truncamento em silêncio). Circuitos dinâmicos rodam só no <code>statevector</code>, como uma única trajetória semeada declarada nos avisos; todo outro método recusa nomeando o recurso. <code>pow(k)</code> fracionário é só para um qubit, ramo principal. Recusado nomeando com linha/coluna pelo parser do núcleo: <code>defcal</code>/pulso, <code>delay</code>/timing, <code>input</code>/<code>output</code>, <code>array</code>, <code>extern</code>, sub-rotina <code>def</code>, variáveis clássicas mutáveis, qubits físicos e o resto da lista em <a href="openqasm.pt.html">openqasm.pt-BR.md</a>. A exportação escreve OpenQASM 3.0 (ou o subconjunto 2.0); <code>u2</code> e <code>check</code> não exportam. Ao lado do parser: <code>qforge.pulse_qasm</code> aceita programas defcal/cal/delay só como interop estrutural (preservar/reemitir/extrair circuito de portas; dinâmica de pulso não simulada, semântica não validada) e <code>qforge.qir</code> importa/exporta QIR <strong>Base Profile</strong> textual para um subconjunto declarado de portas (sem Adaptive Profile, sem bitcode, sem submissão a fornecedor).</li><li><strong>Sem offload para QPU real.</strong> O estimador de custo precifica hardware; nada na v0.1.0 submete job a QPU, e nenhuma conta ou credencial de fornecedor é usada. Os preços do estimador são snapshots datados, não cotações ao vivo — confira antes de gastar dinheiro de verdade.</li><li><strong>Sem caminho GPU, sem MPI/multi-nó.</strong> Por desenho (tese CPU-first), não por descuido. Em trabalho denso de vetor de estado uma GPU ganha em velocidade; este produto não compete aí. Ver <a href="comparison.pt.html">comparison.pt-BR.md</a>.</li><li><strong>Sem modelos de ruído de calibração real.</strong> O twin digital de QPU e a comparação multi-hardware usam perfis sintéticos declarados; a fidelidade estimada é estimativa de modelo rotulada, nunca medição de dispositivo real. Sem fake backends montados de dados de calibração de fornecedor.</li><li><strong>Estimativa é rotulada estimativa.</strong> O planejador QKD é um modelo assintótico de planejamento (sem segurança finite-key/composable, não gera chaves, não é produto de QKD; o preset são valores típicos de literatura, não medição). O visualizador de pulso só visualiza waveforms declaradas (sem dinâmica de pulso, sem calibração real, sem optimal control). O manifesto lacrado é evidência de adulteração, não assinatura digital nem prova de autoria ou de tempo. O auditor de vantagem emite vereditos sob orçamento declarado; não prova vantagem quântica.</li><li><strong>O Ask não entende qualquer pergunta.</strong> O parser de regras é a autoridade; baseline medido só-regras em 42 paráfrases EN/PT que evitam as palavras óbvias: 14/42 intenções certas no topo (33,3%), 10/42 utilizáveis sem clarificação (23,8%). A assistência opcional de LLM local é opt-in, só local, com confiança limitada a 0,65, e o ganho dela com um modelo real <strong>não foi medido</strong> (não há modelo local no ambiente de desenvolvimento). Anexos do Ask (link/arquivo/artigo/ imagem) viram uma proposta que só roda após confirmação explícita do usuário; links são lidos como texto (sem JavaScript, páginas anti-bot falham honestamente), a extração de PDF é embutida/ <code>pypdf</code> opcional (PDF escaneado não gera texto) e imagens de circuito só são lidas quando há OCR local <code>tesseract</code> — sem ele o software declara que não consegue ler a imagem e pede as portas digitadas. Vídeo é só upload (MP4/WebM/MOV, 25 MiB / 120 s / 3840x2160; link de vídeo recusado pelo nome): até 6 quadros-chave são extraídos localmente com um <code>ffmpeg</code> do sistema quando instalado e mostrados na proposta, depois lidos como imagem (OCR ou declarado não lido); sem <code>ffmpeg</code>, degrada para metadados declarados, e o áudio nunca é transcrito (nenhum modelo local de fala vem embutido). Os turnos de conversa são baseados em regras e locais à sessão: follow-ups, re-execuções &quot;e se&quot; e comparação de rodadas falam só das rodadas registradas nesta sessão (EN + pt-BR), o LLM local opcional não é consultado neles, e temas fora do domínio são recusados com ofertas em vez de fingir ser um chatbot geral.</li><li><strong>Tetos do palco ao vivo.</strong> O palco porta a porta calcula o estado exato após cada porta no motor: detalhe (vetores de Bloch + correlações conectadas X/Y/Z) até 16 qubits, modo agregado declarado (só base Z, sem vetores de Bloch desenhados) de 17 a 20, recusa nomeada acima de 20 e para circuitos dinâmicos; medições no fim são removidas e contadas, circuitos longos são amostrados por um passo declarado com os estados mostrados exatos, e o movimento entre portas interpola entre estados exatos para leitura (todo número mostrado é o valor exato do passo). A ligação entre pares é um resumo de correlação conectada, não uma monótona de emaranhamento. Precisa do servidor local; o site estático diz isso.</li><li><strong>ML clássico ainda vence em dados clássicos.</strong> No workbench de QML a baseline clássica aparece sempre ao lado do resultado quântico; ex.: regressão logística 0,94 vs melhor VQC 0,92 em moons, clássica 0,913 vs MPS joint cross-entropy 0,942 em digits PCA-8 (o único caso medido em que o modelo quântico bateu a baseline). Nenhuma afirmação de vencer ML clássico em geral é feita neste produto.</li><li><strong>App desktop não verificado; julgamento visual do autor pendente.</strong> O shell Tauri existe, mas o binário desktop completo nunca foi buildado. Dashboard web, CLI e pacote Python são os caminhos verificados. O dashboard já teve click-throughs servidos em Chromium headless contra a API local real (2026-12-13, incluindo conversa, anexos e palco ao vivo; defeitos encontrados foram corrigidos e re-executados) — mas o julgamento visual do próprio autor, uma passagem só-teclado e a checagem de custo de quadro no laptop de 8 GB do autor continuam pendentes, declarados como tal. Acessibilidade básica (focus-visible, skip link, movimento reduzido, contraste calculado) implementada e checada automaticamente; sem auditoria WCAG 2.2 AA, sem teste com leitor de tela, sem tema claro, interface só em inglês. Ver <a href="accessibility.pt.html">accessibility.pt-BR.md</a> e <span class="extref">visual-verification-checklist.pt-BR.md</span>.</li><li><strong>Site estático é parcial.</strong> Só simulação, features e estimativas rodam no navegador (WASM); oracle, custo, QEC, variacional, Ask e o palco ao vivo precisam do servidor local e dizem isso em vez de fingir resultado. O WASM reporta <code>wall_time_ms</code> como 0 (sem relógio em <code>wasm32-unknown-unknown</code>); a simulação em si é real.</li><li><strong>Sem telemetria, sem conta, sem dependência de nuvem</strong> para simulação local. O dashboard escuta só em <code>127.0.0.1</code> (ver <code>../SECURITY.md</code>).</li></ul>
+<h2 id="recusa-recurso">Recusa é recurso</h2>
+<p>Ao atingir um teto, o produto recusa <em>antes</em> do trabalho caro, nomeando o limite e os números (estimativa de memória, contagem de termos, orçamento), em vez de estourar a memória ou devolver um número errado em silêncio. Opção que um método não honra é recusada pelo nome, nunca descartada em silêncio. Se você achar um caso que aloca até o sistema matar o processo, devolve número errado sem aviso ou ignora uma opção, isso é bug — reporte (ver <code>../SUPPORT.md</code>).</p>
+<h2 id="verifique-voc-mesmo">Verifique você mesmo</h2>
+<p>Os tetos e recusas acima são checáveis, não só afirmados: a <span class="extref">suíte de validação pública</span> roda 31 checagens PASS/FAIL com um comando (invariantes com seed, concordância entre métodos, valores analíticos, recusas nomeadas incluindo o teto de alocação de 512 MiB, e o contrato de métodos/estimativa), com valores medidos vs esperados e tolerâncias impressos por checagem. É, na maior parte, cross-check interno mais formas fechadas analíticas e uma checagem Clifford opcional do Stim; o que ela não prova — incluindo a decisão pendente sobre referência externa — está declarado no README dela, não escondido.</p>
+<h2 id="r-tulos-de-maturidade">Rótulos de maturidade</h2>
+<p>Módulos integrados como <strong>opt-in</strong> não são defaults, e a documentação diz por quê em cada caso (ganho com escopo, ganho refutado, ganho não medido). O registro público do que foi tentado, medido e rejeitado é <a href="refutations.pt.html">refutations.pt-BR.md</a>. Como isto se compara com ferramentas estabelecidas — incluindo onde elas vencem — está em <a href="comparison.pt.html">comparison.pt-BR.md</a>.</p></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · Licença MIT</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · prévia, não é release · limites declarados</p>
+</div></footer>
+</body>
+</html>

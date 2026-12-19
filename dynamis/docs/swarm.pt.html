@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — enxame de CPUs do escritório: números honestos, desenho, transporte LAN — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="nav">
+  <a class="brand" href="../pt.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../pt.html#docs">← Dynamis Quantum · Documentação</a><a class="lang" href="swarm.html">EN</a></nav>
+  <div class="head-cta"><a class="lang" href="swarm.html">EN</a></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-enxame-de-cpus-do-escrit-rio-n-meros-honestos-desenho-transporte-lan">Dynamis Quantum — enxame de CPUs do escritório: números honestos, desenho, transporte LAN</h1>
+<p>Autor: Kauê Cerqueira Martins Campos. Licença: MIT. Espelho em inglês: <a href="swarm.pt.html">swarm.md</a>. Tetos honestos: <a href="limitations.pt.html">limitations.pt-BR.md</a>.</p>
+<p>Pergunta feita: se uma empresa dividir uma simulação entre os CPUs do escritório — sem pico de RAM, sem atrapalhar o trabalho normal — isso traz mais qubits rasos ou arbitrários? Resposta curta: <strong>não traz mais qubits; traz vazão real em trabalho separável.</strong> Este documento mostra os números, os precedentes, o desenho de um modo enxame local que respeita esse veredito e o protótipo local que já prova o contrato de fatiamento (<code>python/qforge/swarm.py</code>) e o transporte LAN construído sobre ele (<code>python/qforge/swarm_lan.py</code> — opt-in, nunca default).</p>
+<h2 id="1-os-n-meros-dividir-um-statevector-numa-lan">1. Os números: dividir um statevector numa LAN</h2>
+<p>Um statevector exato tem <code>16 * 2^n</code> bytes (amplitudes complex128). Dividido entre máquinas, toda porta cujo qubit alvo está no lado &quot;global&quot; da divisão precisa trocar amplitudes com a máquina parceira: numa divisão em duas, isso é <strong>metade do estado por porta que cruza</strong>. Portas diagonais (rz, cz, fases controladas) são a exceção; um circuito genérico cruza o tempo todo — mais ou menos a fração <code>k/n</code> das portas quando <code>k</code> de <code>n</code> qubits são globais, e qualquer reordenação que reduz cruzamentos é exatamente o jogo de cache-blocking/placement que os simuladores de HPC já jogam (seção 3).</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">qubits</th><th scope="col">estado</th><th scope="col">troca de metade do estado</th><th scope="col">a ~100 MB/s de LAN</th><th scope="col">a 25 GB/s de interconnect de supercomputador</th></tr></thead><tbody><tr><td>24</td><td>0,25 GiB</td><td>0,125 GiB</td><td>~1,3 s / porta</td><td>~5 ms / porta</td></tr><tr><td>28</td><td>4 GiB</td><td>2 GiB</td><td>~21 s / porta</td><td>~86 ms / porta</td></tr><tr><td>30</td><td>16 GiB</td><td>8 GiB</td><td>~86 s / porta</td><td>~0,34 s / porta</td></tr><tr><td>32</td><td>64 GiB</td><td>32 GiB</td><td>~344 s / porta</td><td>~1,4 s / porta</td></tr><tr><td>34</td><td>256 GiB</td><td>128 GiB</td><td>~23 min / porta</td><td>~5,5 s / porta</td></tr></tbody></table></div>
+<p>Premissas, declaradas para poderem ser contestadas: vazão útil de LAN de escritório ~100 MB/s (Ethernet gigabit sustenta ~900–950 Mbps, ou seja ~110 MB/s, no cabo; Wi-Fi de escritório fica bem abaixo disso e é compartilhado). A coluna do supercomputador é classe ARCHER2: HPE Slingshot, 2×100 Gbps por nó = 25 GB/s bidirecional — <strong>250× a LAN do escritório</strong>, em hardware dedicado com 256 GiB de RAM por nó, e mesmo lá o statevector distribuído é dominado por comunicação e exige otimização de placement/cache- blocking. Adicionar mais máquinas do escritório divide cada fatia, mas não o problema: uma porta que cruza ainda move a fatia local inteira, então com um teto educado de 2 GiB de RAM por máquina, 34 qubits pede 128 máquinas e cada porta que cruza ainda move 2 GiB por máquina (~21 s em velocidade de LAN). Um circuito com apenas 100 portas que cruzam leva horas a dias; circuitos arbitrários/profundos têm milhares.</p>
+<p>Por que nenhuma metade da pergunta ganha:</p>
+<ul><li><strong>Circuitos rasos</strong> já são alcançáveis num PC só pelos métodos que exploram rasa/estrutura — MPS, estabilizador, propagação de Pauli, esparso, lightcone, Schrödinger–Feynman (<code>hybrid_sf</code>, amplitudes exatas a 40+ qubits em cortes baratos). Ser raso não encolhe um statevector (o tamanho depende de <code>n</code>, não da profundidade), então dividir numa LAN não adiciona nada que o oráculo já não roteie localmente.</li><li><strong>Circuitos arbitrários</strong> são justamente os com muitas portas que cruzam e nenhuma estrutura para explorar. A tabela é o veredito: minutos por porta não é um simulador, é uma transferência de arquivo com aritmética junto. As alternativas locais honestas já existem: spill out-of-core (<code>ooc</code>/<code>qdao</code>, mesmo motor, estado em disco) e a recusa do oráculo com números.</li></ul>
+<h2 id="2-onde-o-enxame-ganha-vaz-o-separ-vel">2. Onde o enxame ganha: vazão separável</h2>
+<p>Trabalho que se divide em simulações independentes, cada uma com entrada minúscula (JSON do circuito, kilobytes) e saída minúscula (contagens, valores esperados), paga milissegundos de rede por segundos-a-minutos de computação. Esse é todo o espaço de desenho:</p>
+<ul><li><strong>Varreduras variacionais</strong>: conjuntos de parâmetros VQE/QAOA, grades de ângulos, reinícios de otimizador, avaliações de gradiente (pontos de parameter-shift são circuitos independentes).</li><li><strong>Trajetórias e lotes de amostragem</strong>: trajetórias MCWF, lotes de amostras MPS, sementes de circuitos dinâmicos, sementes de simulação com ruído.</li><li><strong>Fatias de shots</strong> — com a ressalva da seção 4: cada fatia reexecuta a evolução, então só ganha quando a amostragem domina.</li><li><strong>Lotes de validação/regressão</strong>: muitos circuitos × métodos, cada um checado independentemente.</li><li><strong>Caminhos Schrödinger–Feynman e fatias de contração</strong>: somas de caminhos/fatias são termos independentes (fase futura; os motores locais já os transmitem um de cada vez).</li></ul>
+<p>O speedup esperado é aritmética, não marketing: <code>speedup ≈ (Σ núcleos com teto nas máquinas) / (núcleos da máquina de origem) × eficiência</code>, com eficiência ≥0,95 quando as tarefas são fatiadas em ≥30 s de computação (rede + escalonamento custam milissegundos por tarefa) e degradando para tarefas de segundos. A educação é a restrição que manda, por desenho: 10 PCs de escritório com teto de 2 de 8 núcleos cada contribuem 20 núcleos contra os 8 da máquina de origem — cerca de <strong>2,5× de vazão</strong>, não 10×. Se os donos optarem por uso total só ocioso durante a noite, os mesmos 10 PCs chegam perto de ~9–10×. O enxame nunca promete mais do que os tetos permitem, e o oráculo declara a estimativa antes de rodar (seção 4).</p>
+<h2 id="3-precedentes-pesquisados-com-fontes">3. Precedentes (pesquisados, com fontes)</h2>
+<ul><li><strong>BOINC / computação voluntária</strong>: workunits distribuídas a PCs participantes, resultados validados (opcionalmente por execução redundante e comparação), trabalho reemitido quando um host perde o prazo; a distribuição pode respeitar parâmetros do host, como RAM. É o precedente direto para tetos, leases e retry — e só funcionou para workunits separáveis. &lt;[en.wikipedia.org]&gt;</li><li><strong>Render farms (Flamenco/Blender)</strong>: um gerente divide o job em pedaços de frames; workers pedem tarefas, máquinas rápidas fazem naturalmente mais, tarefas que falham são repetidas em outro worker. Frames são a unidade separável do renderizador, exatamente como conjuntos de parâmetros são a nossa. &lt;[dev.to]&gt;</li><li><strong>Simuladores statevector MPI</strong>: o QuEST (MPI+OpenMP) divide o estado entre processos; uma porta distribuída troca o statevector local com um parceiro — 64 GB por processo nas execuções de 44 qubits no ARCHER2 — e cache-blocking/placement existe para reduzir pela metade ou evitar essa comunicação. O Qiskit Aer igualmente distribui sub-estados via MPI com <code>blocking_qubits</code> dimensionado pela menor memória, e seus recordes multi-nó (44 qubits) usaram 1024 nós do LUMI. Isso prova que distribuir funciona — em interconnects de supercomputador, que é o ponto da tabela da seção 1. &lt;[arxiv.org]&gt; · &lt;[arxiv.org]&gt; · &lt;[qiskit.github.io]&gt; · &lt;[fiqci.fi]&gt;</li><li><strong>Work-stealing / filas de tarefas</strong>: o work stealing de Blumofe–Leiserson (o escalonador dentro do Rayon, que este motor já usa no processo) dá speedup quase linear quando o paralelismo excede muito o número de workers. Numa LAN, a mesma ideia vira uma fila pull com leases: pares ociosos pegam a próxima tarefa, então heterogeneidade e um dono ocupado se equilibram sozinhos, sem divisão estática. &lt;[www.cs.utexas.edu]&gt;</li><li><strong>Referência de interconnect</strong>: documentação de hardware do ARCHER2 (Slingshot 2×100 Gbps/nó, 25 GB/s bidirecional). &lt;[docs.archer2.ac.uk]&gt;</li></ul>
+<h2 id="4-desenho-do-modo-enxame-local">4. Desenho do modo enxame local</h2>
+<p>Estado: <strong>implementado</strong> (<code>python/qforge/swarm_lan.py</code>, testes em <code>tests/test_swarm_lan.py</code>): coordenador + workers que puxam, descoberta mDNS + endereço manual, código de pareamento, tetos do dono, schema fixo de tarefas, TLS mútuo com certificados fixados, merge determinístico inclusive após retry, painel no dashboard + intenção no Ask. Nada aqui é default; importar o módulo não abre socket. Medido até aqui em loopback (dois processos simulando duas máquinas); medição real multi-máquina numa LAN ainda é devida e declarada na seção 6.</p>
+<p><strong>Papéis.</strong> Um coordenador (a máquina que submeteu o job) guarda a fila de tarefas e funde os resultados. Pares rodam um agente worker que <em>puxa</em> tarefas quando seus tetos permitem. Nenhum par aceita trabalho empurrado; um notebook ocupado ou fechado simplesmente para de puxar.</p>
+<p><strong>Descoberta.</strong> mDNS/DNS-SD (<code>_qforge._tcp</code>) na LAN, com entrada manual de endereço como reserva (VPNs e redes segmentadas bloqueiam mDNS). Descoberta só <em>encontra</em> candidatos; não concede nada.</p>
+<p><strong>Pareamento e autenticação.</strong> O primeiro contato exige pareamento explícito: o coordenador mostra um código curto, o dono do par confirma, e os dois lados fixam a chave pública um do outro (TLS mútuo com certificados fixados daí em diante). Máquinas não pareadas são ignoradas, não confiadas. O pareamento é consentimento por dono, revogável, e o agente worker fica desligado até o dono ligar.</p>
+<p><strong>Tetos — não atrapalhar o trabalho normal.</strong> Por máquina, definidos pelo dono, impostos pelo worker antes de puxar cada tarefa: <code>cpu_fraction</code> (default 0,25 dos núcleos, via teto de threads + prioridade de escalonamento reduzida), <code>max_ram_mb</code> (default min(25% da RAM, 2 GiB) — o oráculo recusa tarefas cuja estimativa excede), modo só-ocioso (pausa com atividade do usuário), pausa por bateria/temperatura e um botão de parada dura. Uma tarefa que excederia o teto nunca começa; não há pico de RAM pelo qual pedir desculpa.</p>
+<p><strong>Fatiamento — só quando o método permite.</strong> O oráculo classifica o job antes de qualquer coisa rodar e declara o veredito:</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">job</th><th scope="col">enxame?</th><th scope="col">por quê</th></tr></thead><tbody><tr><td>varredura de parâmetros / lote de circuitos</td><td>sim</td><td>simulações independentes</td></tr><tr><td>trajetórias MCWF, lotes de sementes</td><td>sim</td><td>trajetórias independentes</td></tr><tr><td>lotes de amostras MPS/PEPS</td><td>sim</td><td>amostras independentes</td></tr><tr><td>shots de um circuito</td><td>condicional</td><td>cada fatia reexecuta a evolução; só ganha se a amostragem dominar — o oráculo estima os dois termos e declara</td></tr><tr><td>um statevector / matriz densidade</td><td><strong>não</strong></td><td>seção 1; declarado, com os números, e roteado a métodos locais (<code>ooc</code>, MPS, …)</td></tr><tr><td>circuito dinâmico, muitas sementes</td><td>sim</td><td>uma trajetória com semente por tarefa</td></tr></tbody></table></div>
+<p>O fatiamento mira 30–120 s de computação estimada por tarefa (adaptativo: tempos medidos redimensionam pedaços posteriores), o que mantém o overhead abaixo de ~1% e limita a perda quando um par some.</p>
+<p><strong>Determinismo.</strong> Um plano de job é função pura dos seus parâmetros: a tarefa <code>i</code> carrega a semente <code>derive_seed(master_seed, i)</code> (finalizador SplitMix64, especificado em <code>qforge/swarm.py</code> para todo par derivar as mesmas sementes). Resultados fundem na ordem das tarefas, nunca na ordem de término. A saída fundida é bit-idêntica à execução serial do mesmo plano — inclusive após retries, porque uma tarefa repetida é a mesma tarefa. Ressalva honesta, declarada em todo resultado: contagens de fatias de shots igualam o plano serial de fatias, não uma chamada <code>simulate(shots=N, seed=S)</code> (fluxo de RNG diferente, mesma distribuição).</p>
+<p><strong>Falha e retry.</strong> Tarefas são arrendadas (lease) com heartbeat e prazo (padrão BOINC/Flamenco). Lease expirado recoloca a tarefa na fila; resultados são idempotentes (<code>task_id</code> + hash do plano), duplicatas são descartadas após verificação de checksum. Uma cauda lenta pode ser duplicada especulativamente num par ocioso; o primeiro resultado verificado vence. Falha do coordenador aborta o job de forma limpa — fusões parciais são declaradas parciais, nunca apresentadas como completas.</p>
+<p><strong>Segurança.</strong> Pares executam <em>somente</em> tarefas do próprio motor, de um schema fixo: JSON do circuito (tetos de tamanho/portas/ qubits), nome de método do enum do motor, opções validadas contra faixas por método. Sem código arbitrário, sem pickle/eval, sem shell, sem caminhos de arquivo vindos da rede, sem resultado maior que um teto declarado (contagens/valores esperados, nunca um vetor de probabilidades completo para <code>n</code> grande). Autenticação decide <em>quem</em> pode submeter; validação de schema decide <em>o que</em> pode rodar — os dois, sempre, porque um par pareado mas comprometido ainda precisa ser incapaz de rodar qualquer coisa além de uma simulação limitada.</p>
+<h2 id="5-prot-tipo-local-entregue-com-este-documento">5. Protótipo (local, entregue com este documento)</h2>
+<p><code>python/qforge/swarm.py</code> — API opt-in + CLI, só processos locais:</p>
+<pre><code>from qforge import bell
+from qforge.swarm import run_shots, run_sweep
+
+serial   = run_shots(bell(), 4000, slices=4, workers=1, master_seed=7)
+parallel = run_shots(bell(), 4000, slices=4, workers=2, master_seed=7)
+assert parallel[&quot;counts&quot;] == serial[&quot;counts&quot;]        # bit-idêntico
+results  = run_sweep([circuit_a, circuit_b], workers=2,
+                     options={&quot;shots&quot;: 512, &quot;seed&quot;: 99})</code></pre>
+<pre><code>PYTHONPATH=python .venv/bin/python -m qforge.swarm \
+    --circuit examples/bell.json --shots 4000 --slices 4 --workers 2 --seed 7</code></pre>
+<p>O que ele prova: o contrato plano/semente/fusão, fusão que preserva ordem, recusas nomeadas (opções <code>shots</code>/<code>seed</code> conflitantes, fatias vazias, limites de workers), teto de threads por worker e prioridade reduzida, e identidade serial≡paralelo para shots e varreduras (<code>tests/test_swarm.py</code>, 8 testes). Processos worker usam <code>spawn</code>, então quem chama precisa ser módulo importável com guarda <code>__main__</code> (a regra padrão do multiprocessing).</p>
+<p>Medido localmente (VM compartilhada de 4 CPUs, só indicativo): uma varredura de 12 circuitos de 20 qubits levou 34,2 s serial contra 22,4 s com 4 workers de uma thread; uma varredura de 24 circuitos de 16 qubits não mostrou ganho (2,0 s contra 1,9–2,0 s — o caminho serial já usa todos os núcleos via Rayon, então processos locais basicamente redividem a mesma CPU); jobs minúsculos de shots pagam ~0,3 s de overhead de spawn e não ganham nada. Esse é o quadro local honesto: <strong>o protótipo prova correção; o speedup vem de máquinas agregadas sob tetos, não de processos num PC só.</strong></p>
+<h2 id="6-estado-da-implementa-o-transporte-lan-entregue">6. Estado da implementação (transporte LAN, entregue)</h2>
+<ol><li><strong>Protótipo local</strong> — feito (<code>qforge.swarm</code>, seção 5).</li><li><strong>Transporte LAN</strong> — feito (<code>qforge.swarm_lan</code>). Coordenador com fila pull, leases + heartbeats, retry da mesma tarefa após desconexão/expiração de lease (tentativas declaradas no resultado), resultados duplicados descartados após verificação de checksum (duplicado com checksum diferente derruba o job pelo nome). Descoberta: mDNS/DNS-SD (<code>_qforge._tcp.local</code>, multicast UDP da stdlib) + <code>host:port</code> manual; descoberta não concede nada. Pareamento: o dono do coordenador abre uma janela única de 5 minutos e lê um código de 12 caracteres — 6 de segredo (30 bits, no máximo 5 tentativas erradas) + 6 de verificação derivados do fingerprint do certificado do coordenador, que o worker confere contra o certificado realmente apresentado <em>antes</em> de enviar o segredo, então um homem-no-meio é recusado antes de o segredo sair do worker. Os dois lados fixam o certificado um do outro; revogar desfixa na hora.</li><li><strong>Nível de segurança alcançado</strong> — TLS mútuo com certificados Ed25519 autoassinados fixados, gerados só com a biblioteca padrão (sem dependência <code>cryptography</code>, sem binário <code>openssl</code>; o certificado gerado verifica no OpenSSL). O worker verifica o coordenador contra o seu pin; o coordenador exige certificado de cliente verificado contra o conjunto fixado (certificado não pareado falha no handshake; sem certificado só pareamento, e só dentro de janela aberta) e reconfere o fingerprint no handler. Schema fixo em toda tarefa: tetos de tamanho/qubits/portas do circuito, allowlist de métodos (<code>ooc</code>/<code>qdao</code> spill em disco, roteamento <code>auto</code> e pedidos de GPU recusados via LAN), allowlist de opções com tipos/faixas, tetos de frame/resultado (vetores de probabilidade acima de 65536 entradas são omitidos e declarados; contagens são completas). Autenticação decide <em>quem</em>, schema decide <em>o quê</em>. Ainda falta, declarado: sem fluxo de rotação/expiração de certificado (autoassinado de 10 anos; revogar + reparear é a rotação), sem modo de validação por execução redundante, sem reinício/retomada do coordenador (falha do coordenador aborta o job; merges parciais são declarados parciais, nunca completos), segredo de pareamento de 30 bits só adivinhável online dentro da janela aberta pelo dono, com 5 tentativas.</li><li><strong>Imposição de tetos</strong> — fração de CPU default 0,25 (teto de threads do Rayon antes de o motor carregar + prioridade rebaixada; piso de uma thread, declarado quando isso eleva a fração efetiva), RAM default <code>min(25% da RAM, 2 GiB)</code> (estimativa conferida antes de rodar, recusa pelo nome, o worker injeta o próprio <code>max_memory_mb</code>; baseado em estimativa, não limite duro do SO), só-ocioso (baseado em load average onde disponível, declarado — sem sensor de teclado/mouse na biblioteca padrão), parada dura parando o processo worker. Tarefa que todo par conectado recusa por teto derruba o job nomeando os tetos.</li><li><strong>Superfície oráculo/dashboard/Ask</strong> — <code>classify_job</code> declara o veredito de separabilidade com números antes de qualquer coisa rodar (divisão de statevector recusada: 8 GiB trocados por porta que cruza a 30 qubits, ~86 s/porta a ~100 MB/s); o painel do enxame no dashboard (<code>POST /api/swarm/status|classify|discover</code>) e a intenção <code>swarm</code> do Ask expõem a mesma declaração em inglês e pt-BR. Nenhum dos dois inicia coordenador/worker nem pareia nada — parear é ato de cada dono, via CLI:</li></ol>
+<pre><code>   python -m qforge.swarm_lan coordinator --state-dir &lt;dir&gt; \
+       --host 0.0.0.0 --pair --mdns --job job.json
+   python -m qforge.swarm_lan worker --state-dir &lt;dir&gt; \
+       --coordinator &lt;host:port&gt; --pair-code XXXX-XXXX-XXXX
+   python -m qforge.swarm_lan discover</code></pre>
+<p>Arquivos de job são <code>{&quot;kind&quot;: &quot;shots&quot;, &quot;circuit&quot;: {...}, &quot;total_shots&quot;: N, &quot;slices&quot;: S, &quot;master_seed&quot;: M}</code> ou <code>{&quot;kind&quot;: &quot;sweep&quot;, &quot;circuits&quot;: [...], &quot;options&quot;: {...}}</code>.</p>
+<ol><li><strong>Ainda devido / não construído</strong> — execução medida multi-máquina numa LAN real (identidade em loopback com dois processos está testada; overhead real por tarefa na LAN ainda não medido), fatiamento adaptativo a partir de tempos medidos, duplicação especulativa de cauda lenta, reinício/retomada do coordenador, modo de validação redundante, manifestos de resultado assinados. Speedup continua sendo a aritmética limitada declarada da seção 2, não promessa medida.</li></ol>
+<p>Explicitamente não planejado: statevector distribuído via LAN (seção 1), voluntariado via internet/WAN, executar código estrangeiro, telemetria, ou tornar o enxame default em qualquer lugar.</p></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · Licença MIT</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · prévia, não é release · limites declarados</p>
+</div></footer>
+</body>
+</html>

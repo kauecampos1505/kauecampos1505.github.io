@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — office CPU swarm: honest numbers, design, LAN transport — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header><div class="nav">
+  <a class="brand" href="../index.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../index.html#docs">← Dynamis Quantum · Documentation</a><a class="lang" href="swarm.pt.html">pt-BR</a></nav>
+  <div class="head-cta"><a class="lang" href="swarm.pt.html">pt-BR</a></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-office-cpu-swarm-honest-numbers-design-lan-transport">Dynamis Quantum — office CPU swarm: honest numbers, design, LAN transport</h1>
+<p>Author: Kauê Cerqueira Martins Campos. License: MIT. Portuguese mirror: <a href="swarm.html">swarm.pt-BR.md</a>. Honest ceilings: <a href="limitations.html">limitations.md</a>.</p>
+<p>Question asked: if a company splits a simulation across its office CPUs — no RAM spike, no disturbing normal work — does that buy more shallow or arbitrary qubits? Short answer: <strong>no more qubits; real throughput on separable work.</strong> This document shows the numbers, the precedents, the design of a local swarm mode that respects that verdict, the local prototype that proves the slicing contract (<code>python/qforge/swarm.py</code>), and the LAN transport built on it (<code>python/qforge/swarm_lan.py</code> — opt-in, never default).</p>
+<h2 id="1-the-numbers-splitting-one-statevector-over-a-lan">1. The numbers: splitting one statevector over a LAN</h2>
+<p>An exact statevector is <code>16 * 2^n</code> bytes (complex128 amplitudes). Split it across machines and every gate whose target qubit lives on the &quot;global&quot; side of the split must exchange amplitudes with the partner machine: with a two-way split that is <strong>half the state per crossing gate</strong>. Diagonal gates (rz, cz, controlled phases) are the exception; a generic circuit crosses constantly — roughly the fraction <code>k/n</code> of gates when <code>k</code> of <code>n</code> qubits are global, and any reordering that reduces crossings is exactly the cache-blocking / placement game HPC simulators already play (section 3).</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">qubits</th><th scope="col">state</th><th scope="col">half-state exchange</th><th scope="col">at ~100 MB/s LAN</th><th scope="col">at 25 GB/s supercomputer interconnect</th></tr></thead><tbody><tr><td>24</td><td>0.25 GiB</td><td>0.125 GiB</td><td>~1.3 s / gate</td><td>~5 ms / gate</td></tr><tr><td>28</td><td>4 GiB</td><td>2 GiB</td><td>~21 s / gate</td><td>~86 ms / gate</td></tr><tr><td>30</td><td>16 GiB</td><td>8 GiB</td><td>~86 s / gate</td><td>~0.34 s / gate</td></tr><tr><td>32</td><td>64 GiB</td><td>32 GiB</td><td>~344 s / gate</td><td>~1.4 s / gate</td></tr><tr><td>34</td><td>256 GiB</td><td>128 GiB</td><td>~23 min / gate</td><td>~5.5 s / gate</td></tr></tbody></table></div>
+<p>Assumptions, stated so they can be challenged: usable office LAN throughput ~100 MB/s (gigabit Ethernet sustains ~900–950 Mbps, i.e. ~110 MB/s, wired; office Wi-Fi is typically far below that and shared). The supercomputer column is ARCHER2-class: HPE Slingshot, 2×100 Gbps per node = 25 GB/s bidirectional — <strong>250× the office LAN</strong>, on dedicated hardware with 256 GiB RAM per node, and even there distributed statevector is communication-dominated and needs placement/cache-blocking optimization. Adding more office machines divides each shard but not the problem: a crossing gate still moves the whole local shard, so with a polite per-machine RAM cap of 2 GiB, 34 qubits needs 128 machines and each crossing gate still moves 2 GiB per machine (~21 s at LAN speed). A circuit with even 100 crossing gates is hours-to-days; arbitrary/deep circuits have thousands.</p>
+<p>Why neither half of the question gains:</p>
+<ul><li><strong>Shallow circuits</strong> are already reachable on one PC by the methods that exploit shallowness/structure — MPS, stabilizer, Pauli propagation, sparse, lightcone, Schrödinger–Feynman (<code>hybrid_sf</code>, exact amplitudes at 40+ qubits on cheap cuts). Shallowness does not shrink a statevector (size depends on <code>n</code>, not depth), so a LAN split adds nothing the oracle does not already route to locally.</li><li><strong>Arbitrary circuits</strong> are precisely the ones with many crossing gates and no structure to exploit. The table is the verdict: minutes per gate is not a simulator, it is a file transfer with arithmetic attached. The honest local alternatives already exist: out-of-core spill (<code>ooc</code>/<code>qdao</code>, same engine, state on disk) and the oracle&#x27;s refusal with numbers.</li></ul>
+<h2 id="2-where-the-swarm-does-win-separable-throughput">2. Where the swarm does win: separable throughput</h2>
+<p>Work that splits into independent simulations, each with a tiny input (circuit JSON, kilobytes) and a tiny output (counts, expectations), pays milliseconds of network per seconds-to-minutes of compute. That is the whole design space:</p>
+<ul><li><strong>Variational sweeps</strong>: VQE/QAOA parameter sets, angle grids, optimizer restarts, gradient evaluations (parameter-shift points are independent circuits).</li><li><strong>Trajectories and sampling batches</strong>: MCWF trajectories, MPS sample batches, dynamic-circuit seeds, noisy-simulation seeds.</li><li><strong>Shot slices</strong> — with the caveat in section 4: each slice re-runs the evolution, so this wins only when sampling dominates.</li><li><strong>Validation / regression batches</strong>: many circuits × methods, each checked independently.</li><li><strong>Schrödinger–Feynman paths and contraction slices</strong>: path/slice sums are independent terms (future phase; the local engines already stream them one at a time).</li></ul>
+<p>Expected speedup is arithmetic, not marketing: <code>speedup ≈ (Σ capped cores over machines) / (cores on the origin machine) × efficiency</code>, with efficiency ≥0.95 when tasks are chunked to ≥30 s of compute (network + scheduling overhead is milliseconds per task) and degrading for second-scale tasks. Politeness is the binding constraint, by design: 10 office PCs capped at 2 of 8 cores each contribute 20 cores against the origin machine&#x27;s 8 — about <strong>2.5× throughput</strong>, not 10×. If owners opt into idle-only full use overnight, the same 10 PCs approach ~9–10×. The swarm never promises more than the caps allow, and the oracle declares the estimate before running (section 4).</p>
+<h2 id="3-precedents-researched-with-sources">3. Precedents (researched, with sources)</h2>
+<ul><li><strong>BOINC / volunteer computing</strong>: workunits distributed to participant PCs, results validated (optionally by redundant execution and comparison), work re-issued when a host misses its deadline; distribution can respect host parameters such as RAM. This is the direct precedent for caps, leases and retry — and it only ever worked for separable workunits. &lt;[en.wikipedia.org]&gt;</li><li><strong>Render farms (Flamenco/Blender)</strong>: a manager splits a job into frame chunks; workers poll for tasks, fast machines naturally do more, failed tasks retry on another worker. Frames are the renderer&#x27;s separable unit, exactly as parameter sets are ours. &lt;[dev.to]&gt;</li><li><strong>MPI statevector simulators</strong>: QuEST (MPI+OpenMP) splits the state across processes; a distributed gate exchanges the local statevector with a partner — 64 GB per process in the ARCHER2 44-qubit runs — and cache-blocking/placement exists to halve or avoid that communication. Qiskit Aer likewise distributes sub-states over MPI with <code>blocking_qubits</code> sized to the smallest memory, and its multi-node records (44 qubits) used 1024 LUMI nodes. These prove distribution works — on supercomputer interconnects, which is the point of the table in section 1. &lt;[arxiv.org]&gt; · &lt;[arxiv.org]&gt; · &lt;[qiskit.github.io]&gt; · &lt;[fiqci.fi]&gt;</li><li><strong>Work-stealing / task queues</strong>: Blumofe–Leiserson work stealing (the scheduler inside Rayon, which this engine already uses in-process) gives near-linear speedup when parallelism greatly exceeds worker count. Across a LAN the same idea becomes a pull queue with leases: idle peers take the next task, so heterogeneity and a busy owner self-balance instead of needing a static split. &lt;[www.cs.utexas.edu]&gt;</li><li><strong>Interconnect reference</strong>: ARCHER2 hardware documentation (Slingshot 2×100 Gbps/node, 25 GB/s bidirectional). &lt;[docs.archer2.ac.uk]&gt;</li></ul>
+<h2 id="4-design-of-the-local-swarm-mode">4. Design of the local swarm mode</h2>
+<p>Status: <strong>implemented</strong> (<code>python/qforge/swarm_lan.py</code>, tests in <code>tests/test_swarm_lan.py</code>): coordinator + pulling workers, mDNS discovery + manual address, pairing code, owner caps, fixed task schema, pinned mutual TLS, deterministic merge including after retry, dashboard panel + Ask intent. Nothing here is default; importing the module opens no socket. Measured so far on loopback (two processes simulating two machines); a real multi-machine LAN measurement is still owed and declared as such in section 6.</p>
+<p><strong>Roles.</strong> One coordinator (the machine that submitted the job) holds the task queue and merges results. Peers run a worker agent that <em>pulls</em> tasks when its caps allow. No peer accepts pushed work; a busy or closed laptop simply stops pulling.</p>
+<p><strong>Discovery.</strong> mDNS/DNS-SD (<code>_qforge._tcp</code>) on the LAN, with manual address entry as fallback (VPNs and segmented networks block mDNS). Discovery only <em>finds</em> candidates; it grants nothing.</p>
+<p><strong>Pairing and authentication.</strong> First contact requires explicit pairing: the coordinator shows a short code, the peer owner confirms it, and both sides pin each other&#x27;s public key (mutual TLS with pinned certificates thereafter). Unpaired machines are ignored, not trusted. Pairing is per-owner consent, revocable, and the worker agent is off until its owner turns it on.</p>
+<p><strong>Caps — do not disturb normal work.</strong> Per-machine, set by its owner, enforced by the worker before pulling each task: <code>cpu_fraction</code> (default 0.25 of cores, via thread cap + lowered scheduling priority), <code>max_ram_mb</code> (default min(25% of RAM, 2 GiB) — the oracle refuses tasks whose estimate exceeds it), idle-only mode (pause on user activity), battery/thermal pause, and a hard stop button. A task that would exceed the cap is never started; there is no RAM spike to apologize for.</p>
+<p><strong>Slicing — only when the method permits.</strong> The oracle classifies the job before anything runs and declares the verdict:</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">job</th><th scope="col">swarm?</th><th scope="col">why</th></tr></thead><tbody><tr><td>parameter sweep / batch of circuits</td><td>yes</td><td>independent simulations</td></tr><tr><td>MCWF trajectories, seed batches</td><td>yes</td><td>independent trajectories</td></tr><tr><td>MPS/PEPS sample batches</td><td>yes</td><td>independent samples</td></tr><tr><td>shots of one circuit</td><td>conditional</td><td>each slice re-runs evolution; wins only if sampling dominates — oracle estimates both terms and says so</td></tr><tr><td>one statevector / density matrix</td><td><strong>no</strong></td><td>section 1; declared, with the numbers, and routed to local methods (<code>ooc</code>, MPS, …)</td></tr><tr><td>dynamic circuit, many seeds</td><td>yes</td><td>one seeded trajectory per task</td></tr></tbody></table></div>
+<p>Chunking targets 30–120 s of estimated compute per task (adaptive: measured task times resize later chunks), which keeps overhead under ~1% while bounding the loss when a peer disappears.</p>
+<p><strong>Determinism.</strong> A job plan is a pure function of its parameters: task <code>i</code> carries seed <code>derive_seed(master_seed, i)</code> (SplitMix64 finalizer, specified in <code>qforge/swarm.py</code> so every peer derives the same seeds). Results merge in task order, never completion order. Merged output is bit-identical to the serial execution of the same plan — including after retries, because a retried task is the same task. Honest caveat, declared in every result: shot-slice counts equal the serial slice plan, not one <code>simulate(shots=N, seed=S)</code> call (different RNG stream, same distribution).</p>
+<p><strong>Failure and retry.</strong> Tasks are leased with a heartbeat and a deadline (BOINC/Flamenco pattern). Lease expiry re-queues the task; results are idempotent (<code>task_id</code> + plan hash), duplicates are dropped after checksum verification. A straggler tail may be speculatively duplicated on an idle peer; first verified result wins. Coordinator failure aborts the job cleanly — partial merges are declared partial, never presented as complete.</p>
+<p><strong>Security.</strong> Peers execute <em>only</em> this engine&#x27;s own tasks, from a fixed schema: circuit JSON (size/gate/qubit caps), a method name from the engine&#x27;s enum, options validated against per-method ranges. No arbitrary code, no pickle/eval, no shell, no file paths from the network, no result larger than a declared cap (counts / expectations, never a full probability vector for large <code>n</code>). Authentication decides <em>who</em> may submit; schema validation decides <em>what</em> may run — both, always, because a paired-but-compromised peer must still be unable to run anything but a bounded simulation.</p>
+<h2 id="5-prototype-local-shipped-with-this-document">5. Prototype (local, shipped with this document)</h2>
+<p><code>python/qforge/swarm.py</code> — opt-in API + CLI, local processes only:</p>
+<pre><code>from qforge import bell
+from qforge.swarm import run_shots, run_sweep
+
+serial   = run_shots(bell(), 4000, slices=4, workers=1, master_seed=7)
+parallel = run_shots(bell(), 4000, slices=4, workers=2, master_seed=7)
+assert parallel[&quot;counts&quot;] == serial[&quot;counts&quot;]        # bit-identical
+results  = run_sweep([circuit_a, circuit_b], workers=2,
+                     options={&quot;shots&quot;: 512, &quot;seed&quot;: 99})</code></pre>
+<pre><code>PYTHONPATH=python .venv/bin/python -m qforge.swarm \
+    --circuit examples/bell.json --shots 4000 --slices 4 --workers 2 --seed 7</code></pre>
+<p>What it proves: the plan/seed/merge contract, order-preserving merge, named refusals (conflicting <code>shots</code>/<code>seed</code> options, empty slices, worker bounds), per-worker thread cap and lowered priority, and serial≡parallel identity for shots and sweeps (<code>tests/test_swarm.py</code>, 8 tests). Worker processes use <code>spawn</code>, so callers must be importable modules with a <code>__main__</code> guard (the standard multiprocessing rule).</p>
+<p>Measured locally (shared 4-CPU VM, indicative only): a 12-circuit 20-qubit sweep took 34.2 s serial vs 22.4 s with 4 one-thread workers; a 24-circuit 16-qubit sweep showed no gain (2.0 s vs 1.9–2.0 s — the serial path already uses all cores via Rayon, so local processes mostly re-divide the same CPU); tiny shot jobs pay ~0.3 s process-spawn overhead and gain nothing. That is the honest local picture: <strong>the prototype proves correctness; the speedup comes from aggregate machines under caps, not from processes on one PC.</strong></p>
+<h2 id="6-implementation-state-lan-transport-shipped">6. Implementation state (LAN transport, shipped)</h2>
+<ol><li><strong>Local prototype</strong> — done (<code>qforge.swarm</code>, section 5).</li><li><strong>LAN transport</strong> — done (<code>qforge.swarm_lan</code>). Coordinator with a pull queue, leases + heartbeats, retry of the same task after disconnect/lease expiry (attempts declared in the result), duplicate results dropped after checksum verification (a duplicate with a different checksum fails the job by name). Discovery: mDNS/DNS-SD (<code>_qforge._tcp.local</code>, stdlib UDP multicast) plus manual <code>host:port</code>; discovery grants nothing. Pairing: the coordinator owner opens a 5-minute, single-use window and reads a 12-character code — 6 secret characters (30 bits, at most 5 wrong guesses) + 6 check characters derived from the coordinator certificate fingerprint, which the worker verifies against the certificate actually presented <em>before</em> sending the secret, so a man in the middle is refused before the secret leaves the worker. Both sides then pin each other&#x27;s certificate; revocation unpins immediately.</li><li><strong>Security level reached</strong> — mutual TLS with pinned self-signed Ed25519 certificates generated by pure standard library code (no <code>cryptography</code> dependency, no <code>openssl</code> binary; the generated certificate verifies with OpenSSL). The worker verifies the coordinator against its pin; the coordinator requires a client certificate verified against the pinned set (an unpaired certificate fails the handshake; no certificate means pairing-only, and only inside an open window) and re-checks the peer fingerprint in the handler. Fixed task schema on every task: circuit size/qubit/gate caps, method allowlist (<code>ooc</code>/<code>qdao</code> disk spill, <code>auto</code> routing and GPU requests refused over the LAN), option allowlist with typed ranges, frame/result size caps (probability vectors over 65536 entries are omitted and declared; counts are complete). Authentication decides <em>who</em>, schema decides <em>what</em>. Still missing, declared: no certificate rotation/ expiry workflow (10-year self-signed certs, revoke + re-pair is the rotation), no redundant-execution validation mode, no coordinator restart/resume (coordinator failure aborts the job; partial merges are declared partial, never complete), pairing secret is 30 bits online-guessable only inside the owner-opened window with 5 attempts.</li><li><strong>Caps enforcement</strong> — CPU fraction default 0.25 (Rayon thread cap set before the engine loads + lowered priority; floors at one thread, declared when that raises the effective fraction), RAM default <code>min(25% of RAM, 2 GiB)</code> (estimate checked before running, refusal by name, worker injects its own <code>max_memory_mb</code>; estimate-based, not an OS hard limit), idle-only (load-average based where available, declared — no keyboard/mouse sensing in the standard library), hard stop by stopping the worker process. A task every connected peer refuses on caps fails the job naming the caps.</li><li><strong>Oracle/dashboard/Ask surface</strong> — <code>classify_job</code> declares the separability verdict with numbers before anything runs (statevector split refused: 8 GiB exchanged per crossing gate at 30 qubits, ~86 s/gate at ~100 MB/s); the dashboard swarm panel (<code>POST /api/swarm/status|classify|discover</code>) and the Ask <code>swarm</code> intent expose the same declaration in English and pt-BR. Neither starts a coordinator/worker nor pairs anything — pairing is each owner&#x27;s act via the CLI:</li></ol>
+<pre><code>   python -m qforge.swarm_lan coordinator --state-dir &lt;dir&gt; \
+       --host 0.0.0.0 --pair --mdns --job job.json
+   python -m qforge.swarm_lan worker --state-dir &lt;dir&gt; \
+       --coordinator &lt;host:port&gt; --pair-code XXXX-XXXX-XXXX
+   python -m qforge.swarm_lan discover</code></pre>
+<p>Job files are <code>{&quot;kind&quot;: &quot;shots&quot;, &quot;circuit&quot;: {...}, &quot;total_shots&quot;: N, &quot;slices&quot;: S, &quot;master_seed&quot;: M}</code> or <code>{&quot;kind&quot;: &quot;sweep&quot;, &quot;circuits&quot;: [...], &quot;options&quot;: {...}}</code>.</p>
+<ol><li><strong>Still owed / not yet built</strong> — a measured multi-machine LAN run (loopback two-process identity is tested; real LAN overhead per task is not measured yet), adaptive chunking from measured task times, straggler speculative duplication, coordinator restart/resume, redundant validation mode, signed result manifests. Speedup remains the declared capped arithmetic of section 2, not a measured promise.</li></ol>
+<p>Explicitly not planned: distributed statevector over LAN (section 1), internet/WAN volunteering, executing foreign code, telemetry, or making the swarm a default anywhere.</p></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · MIT license</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · preview, not a release · limits declared</p>
+</div></footer>
+</body>
+</html>

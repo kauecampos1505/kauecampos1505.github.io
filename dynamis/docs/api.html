@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — API and integration contract — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Skip to content</a>
+<header><div class="nav">
+  <a class="brand" href="../index.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../index.html#docs">← Dynamis Quantum · Documentation</a></nav>
+  <div class="head-cta"></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-api-and-integration-contract">Dynamis Quantum — API and integration contract</h1>
+<p>Author: Kauê Cerqueira Martins Campos. License: MIT. Stability policy: <a href="stability.html">stability.md</a>. Honest ceilings: <a href="limitations.html">limitations.md</a>. Mechanical inventory generated from the code: <span class="extref">api-reference.md</span> (<code>scripts/generate_api_reference.py</code>, drift-checked by the test suite). Dependency licenses: <a href="licenses.html">licenses.md</a>.</p>
+<p>This document is the integration contract. Every builder builds against it. If reality contradicts this document, the document is wrong — fix the document in the same change, and say so in the report. The inventory below was counted from the running code on 2026-12-12 (pre-launch item 4; OpenQASM 3 surfaces recounted 2026-12-13) and is pinned by <code>tests/test_api_contract.py</code> plus the Rust test <code>estimate_json_covers_every_reported_method</code>: if a method, route or export changes, those tests fail until this document is updated.</p>
+<p><strong>Surface inventory (2026-12-12, counted from code/execution):</strong></p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Surface</th><th scope="col">Count</th><th scope="col">Source of the count</th></tr></thead><tbody><tr><td>Simulation methods (<code>methods_json()</code> / <code>engine.methods()</code>)</td><td>15</td><td>executed: <code>statevector, mps, stabilizer, density_matrix, pauli, sparse, peps, peps_bp, peps_gpeps, peps_mp_bp, ooc, hybrid_sf, mcwf, dd, hsmpo</code> (recounted 2026-12-17, when <code>hsmpo</code> entered; see <span class="extref">hsmpo.md</span>)</td></tr><tr><td>Amplitude-only method (not in <code>methods()</code>)</td><td>1 (<code>zx_rank</code>)</td><td><code>amplitude(..., method=&quot;zx_rank&quot;)</code>; <code>simulate</code> refuses it by name</td></tr><tr><td>Rust core JSON entry points</td><td>23</td><td><code>pub fn *_json</code> in <code>crates/qforge-core/src/lib.rs</code> (22) + <code>amplitude_json_with_options</code></td></tr><tr><td>Python top-level exports (<code>qforge.__all__</code>)</td><td>12 (incl. <code>__version__</code>)</td><td>executed</td></tr><tr><td><code>qforge.engine.__all__</code></td><td>19</td><td>executed</td></tr><tr><td><code>qforge.qforge_rs</code> functions (PyO3, internal)</td><td>26</td><td>executed</td></tr><tr><td>WASM exports (<code>crates/qforge-wasm</code>)</td><td>6</td><td><code>version, simulate, features, estimate, methods, parse_qasm</code></td></tr><tr><td>CLI subcommands (<code>qforge --help</code>)</td><td>14 (+ <code>help</code>)</td><td>executed</td></tr><tr><td>Dashboard API endpoints</td><td>27 (26 POST + <code>GET /api/health</code>)</td><td>route tables in <code>python/qforge/dashboard.py</code></td></tr><tr><td>Dashboard pages/prefixes</td><td>4 (<code>GET /</code>, <code>GET /ask.html</code>, <code>/static/<em></code>, <code>/templates/</em></code>)</td><td><code>do_GET</code> in <code>dashboard.py</code></td></tr><tr><td>Ask intents</td><td>13 (+ <code>unknown</code>)</td><td><code>_INTENT_PATTERNS</code> in <code>python/qforge/ask.py</code></td></tr><tr><td><code>SimOptions</code> JSON fields</td><td>35</td><td><code>pub struct SimOptions</code> in <code>lib.rs</code></td></tr></tbody></table></div>
+<p>Earlier versions of this document said 5 methods and ~15 endpoints; that was stale and is corrected here (see <code>docs/refutations.md</code> for the register of corrected claims).</p>
+<h2 id="1-circuit-json-format-the-single-source-of-truth">1. Circuit JSON format (the single source of truth)</h2>
+<pre><code>{&quot;num_qubits&quot;: 3, &quot;gates&quot;: [{&quot;name&quot;: &quot;h&quot;, &quot;targets&quot;: [0]}, {&quot;name&quot;: &quot;cx&quot;, &quot;targets&quot;: [0, 1]}, {&quot;name&quot;: &quot;rz&quot;, &quot;targets&quot;: [2], &quot;params&quot;: [0.5]}]}</code></pre>
+<p>Bit convention, shared by every engine: <strong>qubit 0 is the least significant bit</strong>; counts bitstrings list all qubits, leftmost = highest qubit.</p>
+<p>Supported gate names (17 + 1 alias, from <code>crates/qforge-core/src/circuit.rs</code>): <code>h x y z s t sdg tdg id</code> (single-qubit), <code>rx ry rz</code> (one parameter, angle in radians), <code>cx cz swap</code> (two-qubit), <code>u2</code> (generic two-qubit unitary: exactly 32 <code>params</code> floats, row-major 4x4 complex matrix; non-unitary matrices are rejected at parse time; some engines refuse <code>u2</code> by name instead of applying it), <code>measure</code> (<code>targets: [qubit]</code> plus <code>classical: &lt;bit index&gt;</code>), and the dynamic gates <code>reset</code>, <code>set</code> (classical assignment; <code>classical: &lt;bit&gt;</code>, <code>params: [0.0|1.0]</code>) and <code>check</code> (the while-loop limit guard). <code>cnot</code> is accepted as an alias for <code>cx</code>. Gate names are case-insensitive. Anything else is an error naming the gate — never silently ignored. A gate may carry an optional classical <code>condition</code> (DNF: <code>{&quot;clauses&quot;: [{&quot;bits&quot;: [...], &quot;value&quot;: n}, ...]}</code>), and a circuit may carry optional <code>num_classical_bits</code>, <code>global_phase</code> and <code>qasm_version</code> fields; all are omitted from JSON when absent, so pre-OpenQASM-3 JSON is byte-identical. A dynamic circuit (condition/reset/set/check) executes only on <code>statevector</code>, as one seeded trajectory declared in the warnings; every other method refuses naming the feature.</p>
+<p>OpenQASM import dispatches on the version header: <strong>2.x</strong> is the historical subset (<code>OPENQASM 2.0;</code>, <code>qelib1.inc</code>, <code>qreg</code>/<code>creg</code>, <code>barrier</code> ignored, the static gates above, <code>rx</code>/<code>ry</code>/<code>rz</code> angle expressions, <code>measure q[i] -&gt; c[j];</code> — bit-identical to before, and a headerless program keeps this behaviour), <strong>3.x</strong> is the OpenQASM 3 parser (stdgates, user gates, modifiers, broadcasting, <code>if</code>/<code>else</code> feed-forward, static <code>for</code>, <code>while</code> unrolled to a declared 64-iteration limit ending in a <code>check</code> gate, <code>reset</code>, classical assignment). Export writes OpenQASM 3.0 (<code>export_qasm3_json</code>) or the historical 2.0 subset; <code>u2</code> and <code>check</code> do not export and are refused by name. <code>defcal</code>/pulse, timing, <code>input</code>/<code>array</code>/<code>extern</code>/<code>def</code> and the rest of the refusal list are named with line/column. Full surface and exact refusals: <a href="openqasm.html">openqasm.md</a>. Beside the parser, <code>qforge.pulse_qasm</code> accepts <code>defcal</code>/<code>cal</code>/<code>delay</code> programs as structural interop (parse/preserve/re-emit, gate-circuit extraction; pulse dynamics are not simulated), and <code>qforge.qir</code> converts to/from textual QIR Base Profile (<code>to_qir</code>/<code>from_qir</code>, declared gate subset, everything else refused by name; no Adaptive Profile/bitcode/vendor submission). See <span class="extref">calibration-qir.md</span> and <a href="limitations.html">limitations.md</a>.</p>
+<h2 id="2-rust-core-json-entry-points-qforge-core">2. Rust core JSON entry points (<code>qforge_core</code>)</h2>
+<p>All take/return JSON strings; errors are <code>Err(String)</code> with a message naming the cause (a refusal names the ceiling and the numbers). Python surfaces them as <code>ValueError</code>; HTTP as 400/501 (section 7). There is no stable numeric error-code taxonomy yet — that is a declared post-0.1.0 gap (see <a href="stability.html">stability.md</a>).</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Function</th><th scope="col">Input</th><th scope="col">Output</th></tr></thead><tbody><tr><td><code>simulate_json(circuit_json, method, options_json)</code></td><td>circuit JSON, one of the 15 method names, options JSON (<code>{}</code> = defaults)</td><td><code>SimResult</code> JSON</td></tr><tr><td><code>simulate_f32_json(circuit_json, options_json)</code></td><td>circuit JSON, options JSON</td><td><code>SimResult</code> JSON from the f32 statevector path (declared precision, never presented as f64)</td></tr><tr><td><code>features_json(circuit_json)</code></td><td>circuit JSON</td><td><code>CircuitFeatures</code> JSON (9 fields: <code>num_qubits, depth, gates_total, single_qubit_gates, two_qubit_gates, t_count, clifford_fraction, max_entangling_depth, measurement_count</code>)</td></tr><tr><td><code>analyze_json(circuit_json)</code></td><td>circuit JSON</td><td><code>CircuitAnalysis</code> JSON (contraction width, stabilizer rank, entanglement estimate, geometry/depth, symmetries; honest refusal with numbers when no method can reach the circuit)</td></tr><tr><td><code>amplitude_json(circuit_json, bitstring, method)</code></td><td>circuit JSON, bitstring (counts convention), method name</td><td>amplitude JSON (<code>method, bitstring, real, imag, probability</code>, plus <code>warning</code>/<code>contraction</code> when applicable). Methods: the <code>Method</code> enum (incl. amplitude-only <code>zx_rank</code>) + <code>hybrid_sf</code>; <code>ooc</code>/<code>mcwf</code> refuse by name</td></tr><tr><td><code>amplitude_json_with_options(circuit_json, bitstring, method, options_json)</code></td><td>as above + <code>SimOptions</code> JSON</td><td>as above; every option is honoured by the requested method or refused by name</td></tr><tr><td><code>estimate_json(circuit_json, method)</code></td><td>circuit JSON, method name</td><td><code>ResourceEstimate</code> JSON (section 3). Covers all 15 reported methods + <code>zx_rank</code> (fixed 2026-12-12: <code>ooc</code>/<code>hybrid_sf</code>/<code>mcwf</code> previously answered &quot;unknown simulation method&quot;)</td></tr><tr><td><code>methods_json()</code></td><td>—</td><td>the 15 method names listed in the inventory above</td></tr><tr><td><code>parse_qasm_json(qasm)</code></td><td>OpenQASM text (2.x subset / 3.x, dispatched on the header; 3.x circuit JSON carries <code>qasm_version</code>)</td><td>circuit JSON</td></tr><tr><td><code>export_qasm3_json(circuit_json)</code></td><td>circuit JSON</td><td>OpenQASM 3.0 text (<code>u2</code>/<code>check</code> refused by name)</td></tr><tr><td><code>mitigate_json(circuit_json, request_json)</code></td><td>circuit + `{&quot;method&quot;: &quot;zne&quot;\</td><td>&quot;pec&quot;\</td><td>&quot;cdr&quot;\</td><td>&quot;readout&quot;\</td><td>&quot;all&quot;, &quot;observable&quot;: ..., &quot;options&quot;: {...}, &quot;readout_p01&quot;: ..., &quot;readout_p10&quot;: ...}`</td><td>error-mitigation result (opt-in module; readout = tensor-product assignment inversion, Z observables)</td></tr><tr><td><code>twin_json(circuit_json, request_json)</code></td><td>circuit + declared synthetic profile</td><td>QPU digital-twin estimate (synthetic profile, labelled; no real hardware)</td></tr><tr><td><code>lindblad_json(request_json)</code></td><td>Hamiltonian/jumps/initial/time declaration</td><td>Lindblad evolution result; hard ceiling n = 10, practical n = 8, refused by name above</td></tr><tr><td><code>fault_tolerant_json(request_json)</code>, <code>fault_tolerant_circuit_json(...)</code>, <code>gross_compare_json(request_json)</code></td><td>fault-tolerance request JSON</td><td>resource-estimation results (opt-in)</td></tr><tr><td><code>advantage_json(circuit_json, request_json)</code></td><td>circuit + declared budget</td><td>advantage-audit verdict under the declared budget (does not prove advantage)</td></tr><tr><td><code>transpile_json(circuit_json, request_json)</code></td><td>circuit + target declaration</td><td>transpiled circuit + verification</td></tr><tr><td><code>verify_json(...)</code></td><td>two circuits / equivalence request</td><td>equivalence verdict</td></tr><tr><td><code>hub_catalog_json()</code>, <code>hub_run_json(entry_id, request_json)</code>, <code>hub_verify_json(manifest_json)</code>, <code>hub_leaderboard_json(manifests_json)</code></td><td>circuit-hub requests</td><td>catalog / run / manifest verify / leaderboard</td></tr></tbody></table></div>
+<p><code>SimOptions</code> JSON has 35 fields, all optional (<code>{}</code> is valid): <code>shots</code> (default 1024), <code>max_bond_dimension</code>, <code>truncation_threshold</code>, <code>seed</code>, <code>depolarizing_rate</code> (density-matrix), <code>t1_rate</code>, <code>t2_rate</code>, <code>readout_error</code> (density-matrix + MCWF), <code>mcwf_trajectories</code>, <code>mcwf_backend</code>, <code>mcwf_unraveling</code>, <code>mcwf_target_rel_sem</code>, <code>mcwf_min_trajectories</code>, <code>mcwf_threads</code>, <code>mcwf_pauli_epsilon</code>, <code>mcwf_symmetry_merging</code>, <code>observables</code> (Pauli method; strings like <code>&quot;Z0&quot;</code>, <code>&quot;X1&quot;</code>, <code>&quot;Z0 Z1&quot;</code>), <code>max_probabilities</code> (default 1048576), <code>fuse</code>, <code>cache_blocked</code>, <code>max_memory_mb</code>, <code>max_memory_bytes</code>, <code>max_time_seconds</code>, <code>contraction_order</code> (<code>&quot;auto&quot;</code> default / <code>&quot;min_fill&quot;</code> / <code>&quot;nestopt&quot;</code> opt-in), <code>nestopt_budget_ms</code>, <code>sparse_max_entries</code>, <code>sparse_fidelity_budget</code>, <code>disable_budget_guard</code>, <code>hard_memory_limit</code>, <code>use_qdao</code>, <code>hybrid_sf_max_paths</code>, <code>peps_boundary_chi</code>, <code>peps_discarded_weight_tolerance</code>, <code>peps_boundary_tolerance</code>, <code>device</code> (<code>&quot;auto&quot;</code> / <code>&quot;cpu&quot;</code> / <code>&quot;gpu&quot;</code>, absent = the historical CPU path with no <code>device</code> field in the result; see below). An option a method cannot honour is refused by name on the amplitude surface; on <code>simulate</code>, method-specific options for other methods are ignored only where the field documentation in <code>lib.rs</code> says so.</p>
+<p><code>SimResult</code> JSON fields (12): <code>method</code>, <code>num_qubits</code>, <code>probabilities</code> (only when 2^n &lt;= <code>max_probabilities</code>, otherwise omitted with a warning), <code>counts</code> (bitstring -&gt; count, when shots &gt; 0), <code>expectation_values</code> (Pauli method), <code>bond_dimensions</code> (MPS chi after each two-qubit gate), <code>max_bond_dimension</code>, <code>truncation_error</code> (MPS), <code>wall_time_ms</code>, <code>memory_bytes_estimate</code>, <code>warnings</code>, <code>device</code> (only when <code>SimOptions.device</code> was set: <code>requested</code>, <code>used</code>, and when applicable <code>backend</code>, <code>kernel</code>, <code>tile_qubits</code>, <code>fallback_reason</code>, <code>estimated_cpu_ms</code>, <code>estimated_gpu_ms</code>, <code>note</code> — what actually ran, declared, never silent). Note: an <code>mcwf</code> result&#x27;s <code>method</code> field reads <code>density_matrix</code> (the trajectory average estimates rho) and its first warning names the real method, trajectory count and statistical errors — declared in <code>simulate_json</code>, not hidden.</p>
+<p><strong>Device selection (GPU integration, 2026-12-12).</strong> <code>device</code> is an opt-in accelerator choice, never a requirement: the default build (core, CLI, Python, WASM) contains no GPU code and runs on CPU exactly as before. <code>&quot;cpu&quot;</code> forces CPU and declares it. <code>&quot;auto&quot;</code> lets the engine choose and declares what ran, including any <code>fallback_reason</code> (on a CPU-only build it runs on CPU and says so; the dashboard pre-selects <code>auto</code>). <code>&quot;gpu&quot;</code> asks for the GPU statevector path in <code>crates/qforge-gpu</code> (CubeCL; CLI/Python builds need the opt-in Cargo feature <code>gpu</code> = CUDA backend or <code>gpu-wgpu</code> = wgpu backend) and is refused by name when no GPU backend can run — explicit <code>gpu</code> never falls back to CPU silently. The kernel was The <code>auto</code> oracle constants are calibrated on the free Kaggle T4 product A/B of 2026-12-13 (one-shot CLI wall, shared host): at 24 qubits brick-wall CPU 7.11 s vs GPU 1.69 s (~4.2×), TFIM CPU 5.87 s vs GPU 1.61 s (~3.7×), QFT CPU 48.56 s vs GPU 1.73 s (~28×); GPU loses at 14 qubits and at 20 qubits except QFT because of ~0.48 s fixed per-invocation overhead, which a resident library/dashboard process amortizes after its first GPU run — the <code>auto</code> oracle charges the two contexts separately. A strong desktop GPU has not been measured, small circuits can be slower on a GPU, and no gain is promised for any given run. The wgpu backend compiles behind its feature but has not been measured on real hardware. Per-invocation overhead: a one-shot CLI GPU run pays process start + CUDA context + CubeCL JIT compilation every time (~0.49-0.52 s wall at 14 qubits on the T4 above, kernel ~1 ms), so the compiled-kernel disk cache is on by default (CubeCL persistence, user&#x27;s platform cache directory, keyed by kernel identity + backend/device fingerprint; <code>QFORGE_GPU_KERNEL_CACHE=off</code> opts out, <code>=&lt;dir&gt;</code> relocates it). Only the JIT part can shrink — process start and CUDA context remain, the cold/warm split on a real GPU is not measured yet, and no gain is promised. Library/dashboard processes amortize the whole overhead after their first GPU run. License note: the opt-in CubeCL graph brings two MPL-2.0 transitive crates (<code>buildid 1.1.0</code>, <code>option-ext 0.2.0</code>) and <code>webpki-roots</code> (CDLA-Permissive-2.0) into the root <code>Cargo.lock</code>. The author accepted those two exact name+version pairs as the only named MPL-2.0 exceptions in the root workspace (2026-12-13; weak file-level copyleft, does not relicense this MIT code, MPL-2.0 stays denied for every other package) — see <a href="licenses.html">licenses.md</a>.</p>
+<h2 id="3-resource-estimate-model-documented-heuristic-not-a-benchmark">3. Resource estimate model (documented heuristic, NOT a benchmark)</h2>
+<p>Reference machine: 8 GiB RAM. The estimate is a lower bound / declared model per method, from <code>estimate()</code> + the <code>estimate_json</code> intercepts in <code>lib.rs</code>:</p>
+<ul><li><code>statevector</code>: <code>16 * 2^n</code> bytes; feasible iff &lt;= 8 GiB.</li><li><code>density_matrix</code>: <code>16 * 4^n</code> bytes; feasible iff &lt;= 8 GiB.</li><li><code>mps</code>: <code>n <em> chi^2 </em> 32</code> bytes with chi = 128 assumed; the real chi depends on entanglement and is reported live. Always carries that warning.</li><li><code>stabilizer</code>: <code>~2n^2 + 1024</code> bytes; feasible in practice for any reasonable n (Clifford circuits only).</li><li><code>pauli</code>: 1 MiB nominal; feasible iff T-count &lt;= 48.</li><li><code>sparse</code>: 32 bytes lower bound (one stored amplitude); warning names the dense-fallback size <code>16 * 2^n</code>.</li><li><code>peps</code> / <code>peps_bp</code> / <code>peps_gpeps</code> / <code>peps_mp_bp</code>: <code>n <em> 2 </em> chi^4 * 16</code> bytes with chi = 8 assumed; warning declares it.</li><li><code>ooc</code>: <code>memory_bytes</code> is the <strong>on-disk</strong> state file (<code>16 * 2^n</code>); RAM holds only chunk buffers; feasible iff the file fits the default 16 GiB disk cap.</li><li><code>mcwf</code>: <code>memory_bytes</code> is <strong>one dense trajectory</strong> (<code>16 * 2^n</code>) against the 8 GiB reference; the sparse/MPS/Pauli backends are not bounded by that number and parallel trajectories multiply RAM — the warning says exactly this.</li><li><code>hybrid_sf</code>: stored path states <code>paths <em> 16 </em> (2^nA + 2^nB)</code> from the real cut plan; feasible iff that fits 8 GiB and the path count fits the default cap (4096). One amplitude streams a single path.</li><li><code>zx_rank</code>: 1 MiB nominal; feasibility from the stabilizer-rank verdict (terms after simplification).</li></ul>
+<p><code>estimated_time_ms</code> is <code>null</code> from the core; the oracle fills it with measured data. Never present an estimate as a measured benchmark.</p>
+<h2 id="4-method-capability-table-honest-limits">4. Method capability table (honest limits)</h2>
+<p>The full measured table is <a href="limitations.html">limitations.md</a>; summary:</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Method</th><th scope="col">Ceiling</th><th scope="col">Limiting factor</th></tr></thead><tbody><tr><td><code>statevector</code> (exact)</td><td>30 qubits needs 16 GiB (formula <code>16 * 2^n</code>)</td><td>memory</td></tr><tr><td><code>mps</code></td><td>50-1000+ qubits, low entanglement only</td><td>bond dimension chi</td></tr><tr><td><code>stabilizer</code></td><td>Clifford circuits; non-Clifford gates are an honest error</td><td>gate set / tableau</td></tr><tr><td><code>density_matrix</code></td><td>~15 qubits at 16 GiB (formula <code>16 * 4^n</code>)</td><td>memory</td></tr><tr><td><code>pauli</code></td><td>expectation values only; branch cap 100,000 terms</td><td>T-count</td></tr><tr><td><code>sparse</code></td><td>exact while the state stays sparse</td><td>stored amplitudes</td></tr><tr><td><code>peps</code> (+ <code>peps_bp</code>/<code>peps_gpeps</code>/<code>peps_mp_bp</code>, opt-in)</td><td>2-D grids, simple update only</td><td>boundary rank R</td></tr><tr><td><code>ooc</code></td><td>state vector spilled to disk (default 16 GiB cap)</td><td>disk speed/size</td></tr><tr><td><code>hybrid_sf</code></td><td>exact amplitudes at 40+ qubits only on shallow/structured circuits with a cheap cut</td><td>cut width / paths</td></tr><tr><td><code>mcwf</code></td><td>backend-dependent (sparse 60+ on sparse states, dense 30, MPS low-entanglement, Pauli observables-only)</td><td>trajectories / variance</td></tr><tr><td><code>zx_rank</code> (amplitude-only)</td><td>one amplitude; refuses past <code>max_terms</code> (default 10^6, t &lt;= ~48)</td><td>T-count</td></tr></tbody></table></div>
+<p>Exact simulation of arbitrary 50+ qubit circuits is impossible (16 x 2^50 bytes). The product must say this wherever it shows qubit numbers.</p>
+<h2 id="5-python-api">5. Python API</h2>
+<p>Top level (<code>import qforge</code>, 12 exports): <code>__version__</code>, <code>simulate</code>, <code>features</code>, <code>estimate</code>, <code>methods</code>, <code>parse_qasm</code>, <code>load_circuit</code>, <code>bell</code>, <code>ghz</code>, <code>qft</code>, <code>to_qasm</code>, <code>to_qasm3</code>. <code>simulate(circuit, method= &quot;statevector&quot;, options=None)</code> also accepts <code>method=&quot;auto&quot;</code> (oracle picks the method; Python layer only, not a Rust method name).</p>
+<p><code>qforge.engine.__all__</code> (19): <code>simulate, features, estimate, analyze, amplitude, methods, parse_qasm, export_qasm3, load_circuit, lightcone, lightcone_expectation, simulate_f32, batch_evaluate, qdao_verdict, run_ooc, run_ooc_with_stats, run_ooc_qdao, peps_sample_certified, lindblad</code>.</p>
+<p>Workbench modules (27 <code>.py</code> files in <code>python/qforge/</code>, incl. <code>__init__</code>): <code>ask, ask_llm, budget, circuits, contraction_cache, cost, dashboard, datasets, diagnostics, engine, hardware_compare, manifest, metrics, multiparadigm, oracle, pauli_expectation, plain, preprocessing, pulse, qec, qiml, qkd, qml, qml_cli, training, variational</code>. Their stability tier is declared in <a href="stability.html">stability.md</a> (opt-in modules may change faster). <code>qforge.qforge_rs</code> (26 PyO3 functions) is internal plumbing, not a public API. Runtime dependencies: <code>numpy&gt;=1.26</code>, <code>scipy&gt;=1.11</code> (declared in <code>pyproject.toml</code>; scipy is imported at module level by <code>qforge.variational</code>). Optional extras: <code>qec</code>, <code>dev</code> (no <code>llm</code> extra: llama-cpp-python pulls diskcache, PYSEC-2026-2447, no fixed release).</p>
+<h2 id="6-cli-qforge-binary-14-subcommands">6. CLI (<code>qforge</code> binary, 14 subcommands)</h2>
+<p>Direct Rust engine: <code>simulate</code>, <code>features</code>, <code>estimate</code>, <code>analyze</code>, <code>lindblad</code>, <code>export-qasm3</code> (<code>--circuit &lt;file&gt; [--output &lt;file&gt;]</code>, OpenQASM 3.0 to stdout by default). Delegating to <code>python -m qforge.&lt;module&gt;</code> (clear message when the Python package is not installed): <code>oracle</code>, <code>estimate-cost</code>, <code>qec</code>, <code>variational</code>, <code>qml</code>, <code>ask</code>, <code>dashboard</code>. Plus <code>version</code> (and clap&#x27;s <code>help</code>, <code>--help</code>, <code>--version</code>). Circuit files are <code>.json</code> or <code>.qasm</code> (OpenQASM 2.x subset / 3.x, dispatched on the header; the detected version is declared on stderr, never in the <code>--json</code> stdout); <code>-</code> reads stdin where documented. <code>--json</code> prints the raw JSON contract instead of the human summary. Parse refusals name the feature and line/column.</p>
+<h2 id="7-dashboard-http-api-local-server-python-m-qforge-dashboard">7. Dashboard HTTP API (local server, <code>python -m qforge.dashboard</code>)</h2>
+<p>Base: <code>[127.0.0.1:8000]</code> by default (<code>--port</code>/<code>--host</code> flags; binds <code>127.0.0.1</code> unless told otherwise). All POST bodies are JSON; all responses are JSON. <strong>27 API endpoints</strong> (26 POST + 1 GET) plus 2 pages and 2 static prefixes = 31 route patterns:</p>
+<div class="tablewrap reveal"><table><thead><tr><th scope="col">Endpoint</th><th scope="col">Body</th><th scope="col">Returns</th></tr></thead><tbody><tr><td><code>GET /</code></td><td>—</td><td>dashboard <code>index.html</code></td></tr><tr><td><code>GET /ask.html</code></td><td>—</td><td>Ask panel page</td></tr><tr><td><code>GET /static/&lt;file&gt;</code></td><td>—</td><td>static assets</td></tr><tr><td>`GET /templates/&lt;en\</td><td>pt&gt;.json`</td><td>—</td><td>Ask guided examples</td></tr><tr><td><code>GET /api/health</code></td><td>—</td><td><code>{&quot;status&quot;: &quot;ok&quot;, &quot;version&quot;: &lt;version&gt;, &quot;engine&quot;: ..., &quot;modules&quot;: {...}}</code></td></tr><tr><td><code>POST /api/simulate</code></td><td>`{circuit\</td><td>qasm, method, options}`</td><td><code>SimResult</code> + parsed <code>circuit</code> echo + <code>qasm_version</code> when OpenQASM 3 input declared one</td></tr><tr><td><code>POST /api/live</code></td><td>`{circuit\</td><td>qasm}`</td><td>step-by-step exact evolution: Bloch vector per qubit + pairwise connected correlations after every gate (detail to 16 qubits; declared aggregate, Z basis only, 17-20; refused by name above 20 and for dynamic circuits)</td></tr><tr><td><code>POST /api/features</code></td><td>`{circuit\</td><td>qasm}`</td><td><code>CircuitFeatures</code> (+ <code>qasm_version</code> for OpenQASM 3 input)</td></tr><tr><td><code>POST /api/estimate</code></td><td>`{circuit\</td><td>qasm, method}`</td><td><code>ResourceEstimate</code> (+ <code>qasm_version</code> for OpenQASM 3 input)</td></tr><tr><td><code>POST /api/oracle</code></td><td>`{circuit\</td><td>qasm}`</td><td>oracle prediction</td></tr><tr><td><code>POST /api/cost</code></td><td>`{circuit\</td><td>qasm, method, shots}`</td><td>cost estimate (dated snapshot prices, no QPU offload)</td></tr><tr><td><code>POST /api/ask</code></td><td><code>{text, lang, use_llm?}</code></td><td>Ask result (section 8); multi-turn via <code>qf_session</code> cookie / <code>session_id</code></td></tr><tr><td><code>POST /api/ask/attach</code></td><td><code>{filename, data_base64, lang?}</code> or <code>{url, lang?}</code></td><td>attachment proposal in the Ask session (section 8); nothing runs until confirmed via <code>/api/ask</code></td></tr><tr><td><code>POST /api/qec/threshold</code></td><td><code>{code, distance, error_rate}</code></td><td>QEC threshold result</td></tr><tr><td><code>POST /api/variational/run</code></td><td><code>{problem, ansatz, optimizer}</code></td><td>variational run result</td></tr><tr><td><code>POST /api/qml/train</code></td><td>`{dataset\</td><td>dataset_csv\</td><td>X,y, model, ...}`</td><td>training result (always with classical baseline)</td></tr><tr><td><code>POST /api/qml/compare</code></td><td>`{dataset\</td><td>..., model}`</td><td>QML vs classical baseline</td></tr><tr><td><code>POST /api/qml/kernel</code></td><td>`{dataset\</td><td>..., kernel}`</td><td>kernel matrix + concentration diagnosis</td></tr><tr><td><code>POST /api/qml/export-circuit</code></td><td><code>{model_id}</code></td><td>trained MPS model as OpenQASM</td></tr><tr><td><code>POST /api/qml/predict</code></td><td><code>{model_id, X}</code></td><td>predictions</td></tr><tr><td><code>POST /api/multiparadigm/run</code></td><td>`{paradigm: &quot;rydberg&quot;\</td><td>&quot;photonics&quot;\</td><td>&quot;squeezed&quot;, ...}`</td><td>multi-paradigm result with <code>honest_limits</code></td></tr><tr><td><code>POST /api/multiparadigm/estimate</code></td><td><code>{paradigm, ...}</code></td><td>feasibility estimate (squeezed: 400, no module estimate — declared)</td></tr><tr><td><code>POST /api/qkd/plan</code></td><td>`{protocol: &quot;bb84&quot;\</td><td>&quot;e91&quot;, ...}`</td><td>QKD plan (asymptotic model, labelled; not a QKD product)</td></tr><tr><td><code>POST /api/manifest/create</code></td><td>`{circuit\</td><td>qasm, method?, options, chain?}`</td><td>sealed manifest (tamper-evidence, not a signature)</td></tr><tr><td><code>POST /api/manifest/verify</code></td><td>`{manifest\</td><td>manifest_json\</td><td>chain\</td><td>chain_jsonl, rerun?}`</td><td>two-level verify verdict</td></tr><tr><td><code>POST /api/pulse/schedule</code></td><td>`{circuit\</td><td>qasm, config?, svg_width?}`</td><td>declared-pulse schedule + SVG (visualization only)</td></tr><tr><td><code>POST /api/pulse/waveform</code></td><td><code>{shape, duration_ns, amplitude, sigma_ns, ...}</code></td><td>I/Q series</td></tr><tr><td><code>POST /api/hardware/compare</code></td><td>`{circuit\</td><td>qasm, profiles?, ...}`</td><td>synthetic-profile comparison (labelled estimates, no invented prices)</td></tr><tr><td><code>POST /api/swarm/status</code></td><td><code>{lang?}</code></td><td>LAN swarm declaration: what splits, what is refused with numbers, default owner caps, CLI commands; dashboard starts/pairs nothing</td></tr><tr><td><code>POST /api/swarm/classify</code></td><td><code>{job, lang?}</code></td><td>separability verdict with numbers; runs nothing</td></tr><tr><td><code>POST /api/swarm/discover</code></td><td><code>{timeout_s?}</code></td><td>mDNS candidate coordinators (explicit click; discovery grants nothing; multicast failure declared)</td></tr></tbody></table></div>
+<p>Error contract: invalid caller input -&gt; 400 with the real error message; unknown route/<code>model_id</code> -&gt; 404; a module that is not importable (or a feature designed but not built) -&gt; 501 with <code>{&quot;error&quot;: &quot;&lt;module&gt; not available yet&quot;}</code> — never a fake result. Trained models live in an in-memory registry; nothing is persisted.</p>
+<h2 id="8-ask-plain-language-contract">8. Ask (plain-language) contract</h2>
+<p>Python entry point: <code>python -m qforge.ask --json &#x27;&lt;text&gt;&#x27; [--lang en|pt]</code> prints one JSON object:</p>
+<pre><code>{
+  &quot;intent&quot;: &quot;simulate|estimate_cost|oracle|qec|variational|qml|multiparadigm|qkd|manifest|pulse|hardware_compare|swarm|explain|unknown&quot;,
+  &quot;confidence&quot;: 0.0,
+  &quot;parameters&quot;: {},
+  &quot;plan&quot;: [&quot;plain-language steps the software will take&quot;],
+  &quot;result&quot;: null,
+  &quot;explanation&quot;: &quot;plain-language explanation, no jargon&quot;,
+  &quot;needs_clarification&quot;: [&quot;what is still missing, if anything&quot;]
+}</code></pre>
+<p>13 intents + <code>unknown</code> (the 13th is <code>swarm</code>: it classifies separable vs refused LAN-swarm work with numbers and declares the caps/pairing model; Ask never starts the transport or pairs anything — see <a href="swarm.html">swarm.md</a>). A pasted OpenQASM program (2.x/3.x header) runs under the existing <code>simulate</code> intent — no extra intent — with the detected version declared in the result and explanation, a dynamic circuit run as one seeded trajectory, and a parse refusal returned naming the feature and line. Rules: the intent parser is rule-based (templates + keyword/intent matching) and authoritative; optional local-LLM assistance is opt-in, local-only, confidence-capped at 0.65, schema-validated and disclosed (<code>llm_assistance</code> field) — its gain with a real model is not measured yet. Ask must NEVER claim to understand any question perfectly: low confidence or a missing required input means <code>result: null</code> and <code>needs_clarification</code> says what is needed. Measured rule-only baseline (42 EN/PT paraphrases avoiding obvious keywords): 14/42 top-intent (33.3%), 10/42 usable without clarification (23.8%).</p>
+<p>Conversation turns (same 13 intents, no new intent): inside a session (dashboard chat cookie, <code>session_id</code>, or <code>python -m qforge.ask --chat</code> in a terminal) the Ask also talks about the work. It records each finished run of the session and answers follow-ups from those real results (&quot;why did it give 0.5?&quot;, &quot;which qubit is entangled with which?&quot;, &quot;explain it more simply&quot;, chance of an outcome/qubit, recap) as <code>result.kind = &quot;follow_up&quot;</code> under the earlier run&#x27;s intent; &quot;what if I change the angle/parameter X?&quot; really re-runs with the new value (<code>result.what_if</code> declares the change and the previous run; the explanation gives the before/after outcome chances). The angle belongs to the built-in rotation circuit (<code>circuit_type = &quot;rotation&quot;</code>, <code>angle_deg</code> slot; Ry(angle) then a CNOT chain, so all-zeros has probability cos(angle/2)^2 and 90 degrees reproduces the Bell/GHZ even split — switching from Bell/GHZ to rotation is declared, never silent). &quot;Compare with the previous run&quot; returns <code>result.kind = &quot;run_comparison&quot;</code>. An ambiguous request (&quot;change it&quot;) asks with concrete numbered options the next short answer can pick; greetings/identity and out-of-domain topics declare the limit (a rule-based assistant for quantum circuits, not a general chatbot) and offer what it can do. Session answers carry an additive <code>suggestions</code> list (concrete next questions; the dashboard renders them as chips); the stateless <code>--json</code> contract keeps exactly the keys above. Conversation turns are rule-only: the optional local LLM is not consulted for them, and the <code>llm_assistance</code> disclosure says so. <code>POST /api/ask {&quot;new_session&quot;: true}</code> (no text) rotates the HttpOnly session cookie server-side and runs nothing — that is the panel&#x27;s &quot;New conversation&quot; button, since JS cannot delete an HttpOnly cookie.</p>
+<p>Attachments (same 13 intents; an attachment turn is <code>simulate</code> with <code>result.kind = &quot;attachment_proposal&quot;</code>): the user sends a link (pasted in chat, <code>POST /api/ask/attach {url}</code>, <code>ask.attach(url=...)</code>, <code>python -m qforge.ask --attach &lt;url&gt;</code>), a file upload (<code>.qasm</code> 2.x/3.x detected, <code>.json</code> circuit/options schema-validated, <code>.txt</code>/<code>.md</code> text, PDF article), a circuit image or a short video upload (MP4/WebM/MOV). A video proposal carries <code>frames</code> (up to 6 key frames extracted locally with a system <code>ffmpeg</code>, JPEG <code>data_base64</code> with <code>timestamp_seconds</code>) so the user sees exactly what was read; frames go through the same image path (local OCR or declared unread, typed correction). The software shows what it understood — proposed circuit gate by gate, source excerpt, named parameters each with its verbatim snippet, declared limits — and <strong>runs nothing until the user explicitly confirms</strong> (&quot;sim&quot;/&quot;yes&quot; in the session, the panel&#x27;s Run button, or CLI <code>--confirm</code>); &quot;corrigir: &lt;gates or QASM&gt;&quot; / &quot;correct: ...&quot; replaces the interpretation (still unrun), &quot;cancelar&quot;/&quot;cancel&quot; discards it. A confirmed run joins the session&#x27;s recorded runs. Guards: links are http(s)-only, size-capped (2 MiB), timed out, read as text with no JavaScript execution, and private/loopback/link-local hosts are refused (SSRF guard, redirects re-validated); files are capped at 5 MiB (video uploads 25 MiB / 120 s / 3840x2160, refused by name past that), type-sniffed by content (not extension), file names sanitized, and attachment code is never executed. Video <em>links</em> (direct <code>.mp4</code>/<code>.webm</code>/<code>.mov</code> addresses and known video platforms) are refused by name (<code>video_link_unsupported</code>) — fetching one would need JavaScript/anti-bot workarounds; uploading the file is the path. Without a local <code>ffmpeg</code> a video degrades to declared metadata/a request for a frame or typed gates; audio is not transcribed (no local speech model is bundled). Declared limits: anti-bot/JS-built pages fail honestly with the real HTTP status and an offer to paste the content; PDF text uses optional <code>pypdf</code> when installed, else a built-in extractor for unencrypted FlateDecode/plain-stream PDFs (scanned/image or some encodings yield no text — declared, never invented; article summaries quote verbatim sentences and only numbers literally in the text); images are read only by a local <code>tesseract</code> OCR when installed (shown gate by gate for correction) — with no local OCR/vision model the proposal says so and asks the user to type the gates, never pretending it read the image. No paid service, no telemetry.</p>
+<h2 id="9-verification-limits-in-this-environment">9. Verification limits in THIS environment</h2>
+<p>This VM has ~7.8 GiB RAM and ~4 CPUs. Consequences:</p>
+<ul><li>State-vector tests stay at or below 24 qubits here (2^24 x 16 B = 256 MB). The 30-qubit ceiling is a hardware property of a 16-32 GB machine (16 x 2^30 bytes = 16 GiB), verified by the memory formula — not by running 30 qubits in this VM. The README says exactly that.</li><li>MPS 120-qubit verification (GHZ / 1-D chain) is cheap in memory and runs for real in this VM.</li><li>Cargo builds: <code>CARGO_BUILD_JOBS=2</code> (<code>.cargo/config.toml</code>); drop to 1 if the build runs out of memory.</li><li>QEC tests stay small (surface code distance 3 and 5; few thousand shots) so they finish in minutes here.</li><li>WASM <code>wall_time_ms</code> is real time via <code>performance.now()</code> (browser- reduced resolution, whole-millisecond truncation: 0 means &quot;faster than 1 ms&quot;, not &quot;no clock&quot;).</li></ul></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · MIT license</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · preview, not a release · limits declared</p>
+</div></footer>
+</body>
+</html>

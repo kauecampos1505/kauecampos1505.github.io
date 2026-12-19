@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Dynamis Quantum — Registro de refutações — Dynamis Quantum</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<style>/* Dynamis Quantum — site. Mesma casca aprovada do produto
+   (python/qforge/static/styles.css, "Melhorou" 2026-12-18):
+   marfim #faf9f6, superfície branca, tonal #f3f1ea/#f1eee6,
+   borda #e7e2d6, texto #201d18, muted #5c574d, dourado escuro
+   único #8f6113 (WCAG AA), palco quântico como ÚNICO objeto
+   escuro #171512 raio 28, cards raio 24, botões/chips pílula,
+   composer pílula, saudação serifada Newsreader, Source Sans 3
+   + IBM Plex Mono (OFL, locais). Um sistema só — sem temas
+   empilhados. © Kauê Cerqueira Martins Campos, MIT. */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-var.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-normal-latin-ext-var.woff2") format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-normal-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-italic-latin-ext-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f3f1ea;--inset:#f1eee6;
+  --border:#e7e2d6;--border-strong:#8a8378;--text:#201d18;--muted:#5c574d;
+  --accent:#8f6113;--accent-deep:#7f5711;--accent-ink:#fff8ec;
+  --warn:#a34d08;--error:#b3261e;--ok:#3f6212;
+  --ink:#171512;--ink2:#23201b;--stage-text:#f3efe6;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --shadow-sm:0 1px 2px rgba(32,29,24,.05),0 1px 3px rgba(32,29,24,.04);
+  --shadow-md:0 2px 6px rgba(32,29,24,.06),0 12px 32px rgba(32,29,24,.08);
+  --shadow-composer:0 2px 8px rgba(32,29,24,.06),0 16px 40px rgba(32,29,24,.10);
+  --pad:clamp(18px,4.5vw,56px);--radius-card:24px;--radius-stage:28px;
+}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+::selection{background:rgba(143,97,19,.22)}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:#fff;padding:10px 18px;font-weight:600;text-decoration:none;border-radius:999px;transition:top .2s}
+.skip:focus{top:12px;color:#fff}
+.wrap{width:min(1180px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(0,0,.2,1),transform .6s cubic-bezier(0,0,.2,1)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+main,footer{position:relative}
+.solid{background:transparent}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;margin:0;font-weight:520;letter-spacing:-.014em}
+code{font-family:var(--mono);font-size:.88em;background:var(--inset);padding:1px 6px;border-radius:6px;color:var(--text)}
+pre{background:var(--inset);border:1px solid var(--border);border-radius:14px;padding:18px;overflow-x:auto;color:var(--text);font-family:var(--mono);font-size:.87rem;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+
+/* ---------- header claro translúcido ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(250,249,246,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(231,226,214,.7)}
+.nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:520;color:var(--accent)}
+.topnav{margin-inline:auto;display:flex;gap:4px;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.98rem;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:var(--surface2);color:var(--text);text-decoration:none}
+.head-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.lang{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--muted);text-decoration:none;font-size:.92rem;background:var(--surface)}
+.lang:hover{color:var(--text);text-decoration:none}
+.cta-btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;
+  font-weight:620;font-size:1rem;border-radius:999px;padding:11px 24px;border:1px solid var(--ink);cursor:pointer;font-family:var(--sans)}
+.cta-btn:hover{background:var(--ink2);text-decoration:none}
+.cta-btn .knob{font-size:.95rem;line-height:1}
+.cta-btn.outline-btn{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:var(--shadow-sm)}
+.cta-btn.outline-btn .knob{color:var(--accent)}
+.cta-btn.outline-btn:hover{background:var(--surface2)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--text);margin:2.5px auto;transition:transform .3s,opacity .3s}
+.menu-btn[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column;justify-content:center;padding:90px var(--pad) 40px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(2rem,9vw,3rem);font-weight:520;letter-spacing:-.02em;color:var(--text);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--border)}
+.mobile-menu a small{font-family:var(--mono);font-size:.8rem;color:var(--accent);vertical-align:super;margin-right:12px}
+
+/* ---------- hero: saudação serifada centrada + composer pílula ---------- */
+.hero{padding:132px var(--pad) 0;position:relative}
+.hero-grid{max-width:980px;margin-inline:auto;text-align:center}
+.hero-copy{animation:qf-rise .45s cubic-bezier(0,0,.2,1)}
+@keyframes qf-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:var(--surface2);border-radius:999px;padding:7px 16px;margin:0 0 26px}
+h1{font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.08;font-weight:480}
+h1 .l1{display:block}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.hero-sub{margin:24px auto 0;font-size:1.14rem;color:var(--muted);max-width:62ch;line-height:1.62}
+.hero-sub strong{color:var(--text);font-weight:650}
+/* composer: barra branca em pílula com as ações dentro */
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+  max-width:760px;margin:34px auto 0;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;box-shadow:var(--shadow-composer);padding:8px}
+.hero-ctas .cta-btn{font-size:1.02rem;padding:12px 24px}
+.hero-ctas .outline-btn{border-color:transparent;box-shadow:none}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:44px 0 0;text-align:left}
+.spec-grid>div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:20px 22px;box-shadow:var(--shadow-sm)}
+.spec-grid dt{font-family:var(--serif);font-size:2rem;font-weight:520;letter-spacing:-.02em;line-height:1}
+.spec-grid dt em{font-style:italic;color:var(--accent)}
+.spec-grid dd{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;margin:26px 0 0;font-family:var(--mono);
+  font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:7px 16px}
+.hero-badge .dot{color:var(--warn);font-size:.62rem}
+
+/* ---------- palco: o ÚNICO objeto escuro ---------- */
+.plate{position:relative;max-width:980px;margin:44px auto 0;min-height:700px;overflow:hidden;
+  background:var(--ink);color:var(--stage-text);border-radius:var(--radius-stage);
+  box-shadow:var(--shadow-md);cursor:grab}
+.plate:active{cursor:grabbing}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.plate-cap{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:18px;
+  padding:20px 26px;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(243,239,230,.72);pointer-events:none}
+.plate-cap b{color:#d9b96a;font-weight:500}
+.plate-foot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;gap:18px;
+  padding:0 26px 168px;font-family:var(--mono);font-size:.78rem;color:rgba(243,239,230,.72);pointer-events:none}
+/* dock branca dentro do palco (como no produto) */
+.orb-ctl{position:absolute;left:18px;right:18px;bottom:18px;z-index:4;background:var(--surface);color:var(--text);
+  border-radius:20px;padding:14px 20px;box-shadow:var(--shadow-md);cursor:default;text-align:left}
+.orb-top{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.orb-readout{font-family:var(--mono);font-size:.92rem;color:var(--accent);white-space:nowrap}
+.orb-status{font-size:.9rem;color:var(--muted)}
+.ctl-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ctl-row .lab{font-family:var(--mono);font-size:.85rem;color:var(--muted);width:14px}
+.ctl-row input[type=range]{flex:1;min-width:70px;accent-color:var(--accent);height:24px;margin:0}
+.gate-btn,.orb-toggle{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:7px 18px;font-family:var(--mono);font-size:.85rem;cursor:pointer;min-height:38px}
+.gate-btn:hover,.orb-toggle:hover{background:var(--surface2)}
+.measure-btn{margin-left:auto;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);border-radius:999px;
+  padding:9px 22px;font-family:var(--sans);font-weight:650;font-size:.95rem;cursor:pointer;min-height:42px;white-space:nowrap;
+  user-select:none;-webkit-user-select:none;touch-action:none}
+.measure-btn:hover{background:var(--accent-deep)}
+.measure-btn.holding{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- cena pinada: o mesmo palco escuro, card arredondado ---------- */
+.scene{height:320vh;position:relative;margin-top:72px}
+.scene-pin{position:sticky;top:76px;height:calc(100svh - 96px);overflow:hidden;
+  margin-inline:var(--pad);background:var(--ink);color:var(--stage-text);
+  border-radius:var(--radius-stage);box-shadow:var(--shadow-md);cursor:grab}
+.scene-pin:active{cursor:grabbing}
+.scene-head{position:absolute;left:32px;top:28px;font-family:var(--mono);font-size:.8rem;
+  color:rgba(243,239,230,.72);z-index:3;text-transform:uppercase;letter-spacing:.12em}
+.scene-head b{color:#d9b96a;font-weight:500}
+.scene-prog{position:absolute;left:32px;bottom:32px;width:min(320px,60vw);height:3px;border-radius:999px;
+  background:rgba(243,239,230,.18);z-index:3;overflow:hidden}
+.scene-prog i{display:block;height:100%;width:0;background:#d9b96a;border-radius:999px}
+.step{position:absolute;left:32px;top:50%;translate:0 -50%;width:min(42ch,84vw);opacity:0;z-index:3;pointer-events:none}
+.step .n{font-family:var(--mono);font-size:.78rem;color:#d9b96a;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.step h3{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:14px 0}
+.step p{color:rgba(243,239,230,.82);margin:0;font-size:1.04rem;line-height:1.62}
+.step p strong{color:var(--stage-text)}
+.step .mono{color:#d9b96a;background:rgba(243,239,230,.10);font-size:.92em}
+
+/* faixa de especificações: chips tonais */
+.spec-strip{margin-top:72px}
+.spec-strip .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spec-strip span{background:var(--surface2);color:var(--muted);border-radius:999px;padding:8px 18px;
+  font-size:.92rem;font-weight:600}
+
+/* ---------- capítulos em cards ---------- */
+section.chapter{padding:clamp(72px,11vh,120px) 0 0;scroll-margin-top:76px;position:relative}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:40px}
+.sec-head>div:first-child{grid-column:1/8}
+.sec-head .intro{grid-column:9/13;color:var(--muted);margin:6px 0 0;align-self:end;line-height:1.62}
+.sec-head .intro strong{color:var(--text)}
+.kicker{font-size:.84rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.1;max-width:24ch}
+
+/* manifesto */
+.intro-sec{padding:clamp(72px,11vh,120px) 0 0;position:relative}
+.intro-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.lede{grid-column:1/7;font-size:clamp(1.3rem,2.3vw,1.75rem);line-height:1.45;color:var(--muted);margin:0;
+  font-family:var(--serif);font-weight:480;letter-spacing:-.01em}
+.lede strong{color:var(--text);font-weight:600}
+.heronum{grid-column:8/13;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  padding:30px;box-shadow:var(--shadow-sm);align-self:start}
+.heronum .big{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;display:block;letter-spacing:-.02em;font-weight:520}
+.heronum .big b{color:var(--accent);font-weight:600}
+.heronum p{margin:16px 0 0;color:var(--muted);font-size:.98rem;line-height:1.6}
+.note{grid-column:1/7;font-size:.95rem;color:var(--muted);margin:32px 0 0;max-width:62ch;line-height:1.6}
+
+/* tabelas legíveis em card branco */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);padding:8px 28px 18px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+caption{text-align:left;padding:20px 0 6px;color:var(--muted);font-size:.93rem;max-width:88ch;line-height:1.55}
+th,td{padding:14px 20px 14px 0;text-align:left;border-top:1px solid var(--border);vertical-align:top;line-height:1.5}
+thead th{border-top:0;font-size:.82rem;font-weight:650;color:var(--muted);padding-bottom:8px;
+  text-transform:uppercase;letter-spacing:.06em}
+tbody th{font-weight:650;color:var(--text)}
+td{color:var(--muted);font-variant-numeric:tabular-nums}
+td strong{color:var(--accent)}
+.waiting{color:var(--warn);font-family:var(--mono);font-size:.85rem}
+
+/* downloads como cards */
+.smart-card{border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface2);
+  padding:34px 36px;margin-bottom:22px}
+.smart-card h3{font-size:1.7rem;margin:0 0 8px}
+.smart-card .smart-status{color:var(--muted);margin:0 0 20px;max-width:72ch}
+.smart-card .smart-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.smart-card .smart-meta{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:16px 0 0;word-break:break-all}
+.smart-card .smart-note{color:var(--accent);font-size:.95rem;margin:14px 0 0;max-width:76ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 26px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font:620 1rem var(--sans);text-decoration:none;cursor:pointer;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn[disabled]{cursor:not-allowed;opacity:.45;box-shadow:none}
+.btn.small{min-height:42px;padding:8px 20px;font-size:.93rem;white-space:nowrap}
+.btn.big{min-height:58px;padding:14px 34px;font-size:1.06rem}
+
+/* console WASM */
+.console{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--border);
+  border-radius:var(--radius-card);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.console .left{padding:30px}
+.console .right{padding:30px;background:var(--surface2);min-height:360px}
+.console label{font-size:.82rem;font-weight:650;color:var(--muted);display:block;margin:0 0 8px;
+  text-transform:uppercase;letter-spacing:.06em}
+textarea{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:16px;resize:vertical}
+select,input[type=number]{background:var(--inset);border:1px solid var(--border);border-radius:14px;color:var(--text);
+  font:500 .98rem var(--sans);padding:10px 16px;min-height:48px}
+textarea:focus,select:focus,input[type=number]:focus{border-color:rgba(143,97,19,.55);background:var(--surface);
+  box-shadow:0 0 0 4px rgba(143,97,19,.10);outline-width:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;
+  padding:9px 20px;font:500 .95rem var(--sans);cursor:pointer;min-height:42px;box-shadow:var(--shadow-sm)}
+.chip:hover{background:var(--surface2)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:#fff;background:var(--ink);font-weight:620}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-top:18px}
+.ctl .field{display:flex;flex-direction:column}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted);margin-top:18px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.status .err{color:var(--error)}
+.bar-row{display:grid;grid-template-columns:96px 1fr 132px;gap:12px;align-items:center;padding:7px 0;
+  font-family:var(--mono);font-size:.88rem}
+.bar-track{height:12px;background:var(--inset);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:999px}
+.bar-row .n{text-align:right;color:var(--muted)}
+.result-meta{font-family:var(--mono);font-size:.83rem;color:var(--muted);border-top:1px solid var(--border);
+  margin-top:18px;padding-top:16px;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.placeholder-note{color:var(--muted);font-size:1.05rem;line-height:1.6}
+
+/* linhas / cartões */
+.rows{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:76px minmax(0,1.25fr) minmax(0,.75fr);gap:32px;padding:34px 36px;
+  border:1px solid var(--border);border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-sm)}
+.row .idx{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:2.2rem;font-weight:520;line-height:1}
+.row h3{font-size:1.55rem;margin-bottom:12px}
+.row p{margin:0;color:var(--muted);line-height:1.62}
+.row p strong{color:var(--text)}
+.row .limit{background:var(--surface2);border-radius:16px;padding:18px 20px;color:var(--muted);
+  font-size:.95rem;align-self:start;line-height:1.55}
+.row .limit b{display:block;font-size:.78rem;font-weight:650;color:var(--warn);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:.08em}
+.defeats{display:grid;grid-template-columns:1fr 1fr;gap:18px;counter-reset:defeat}
+.defeat{padding:28px 30px;border:1px solid var(--border);border-radius:var(--radius-card);
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.defeat h3{font-size:1.28rem;margin-bottom:10px}
+.defeat h3::before{counter-increment:defeat;content:"✕ " counter(defeat,decimal-leading-zero) "  ";
+  color:var(--warn);font-family:var(--mono);font-size:.85rem}
+.defeat p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.docslist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);
+  box-shadow:var(--shadow-sm);padding:10px 30px}
+.docrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) auto;gap:28px;align-items:baseline;
+  padding:24px 6px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:12px}
+.docrow:last-child{border-bottom:0}
+.docrow .t{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:520;letter-spacing:-.02em;color:var(--text)}
+.docrow:hover{text-decoration:none;background:var(--surface2)}
+.docrow:hover .t{color:var(--accent)}
+.docrow .d{color:var(--muted);font-size:.96rem;line-height:1.55}
+.docrow .go{font-family:var(--mono);color:var(--accent);font-size:1.25rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two h3{font-size:1.45rem;margin-bottom:14px}
+.two p,.two li{color:var(--muted);line-height:1.62}
+.two p strong,.two li strong{color:var(--text)}
+.two ul{margin:0;padding-left:1.15rem}
+.two li+li{margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-card)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:14px;line-height:1.6;max-width:90ch}
+.wide-fig{margin-top:64px}
+.wide-fig img{aspect-ratio:21/9;object-fit:cover}
+footer{margin-top:clamp(80px,12vh,130px);padding:64px 0 54px;color:var(--muted);
+  border-top:1px solid var(--border);background:var(--surface2);overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:480;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(2.8rem,8vw,6.5rem);color:var(--text);white-space:nowrap;margin:0}
+.foot-word em{font-style:italic;color:var(--accent)}
+.footer-grid{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;margin-top:40px}
+footer p{margin:6px 0;max-width:72ch;line-height:1.6}
+footer .mono{font-size:.82rem;color:var(--muted)}
+
+/* docs: leitura longa em card branco */
+.docmain{padding:118px 0 24px}
+.docbody{max-width:860px;margin-inline:auto;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-card);box-shadow:var(--shadow-sm);padding:clamp(28px,5vw,56px)}
+.docbody h1{font-size:clamp(2.1rem,5vw,3.3rem);max-width:none;margin-bottom:24px;line-height:1.12}
+.docbody h2{font-size:1.65rem;margin:42px 0 12px}
+.docbody h3{font-size:1.3rem;margin:28px 0 10px}
+.docbody p,.docbody li{color:var(--muted);line-height:1.68}
+.docbody strong{color:var(--text)}
+.docbody blockquote{border-left:3px solid var(--accent);background:var(--surface2);border-radius:0 14px 14px 0;
+  margin:20px 0;padding:14px 20px;color:var(--muted)}
+.docbody .extref{color:var(--muted);text-decoration:underline dotted;text-underline-offset:3px}
+.docbody hr{border:0;border-top:1px solid var(--border);margin:34px 0}
+.docbody .tablewrap{box-shadow:none;padding:4px 18px 12px}
+.docbody table{min-width:720px;font-size:.93rem}
+
+@media (max-width:1080px){.topnav{display:none}.menu-btn{display:grid}.head-cta{margin-left:auto}}
+@media (max-width:920px){
+  .hero{padding:104px var(--pad) 0}
+  h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-ctas{border-radius:28px;flex-direction:column;align-items:stretch}
+  .hero-ctas .cta-btn{justify-content:center}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .plate{min-height:600px}
+  .plate-foot{display:none}
+  .orb-ctl{left:12px;right:12px;bottom:12px;padding:12px 16px}
+  .measure-btn{flex:1;margin-left:0}
+  .scene-pin{top:68px;height:calc(100svh - 84px);margin-inline:12px}
+  .step{left:24px;right:24px;top:110px;bottom:auto;translate:none;width:auto}
+  .scene-head{left:24px;top:24px}
+  .scene-prog{left:24px;bottom:24px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head>div:first-child,.sec-head .intro{grid-column:1}
+  .intro-grid{grid-template-columns:1fr}
+  .lede,.heronum,.note{grid-column:1}
+  .console,.two{grid-template-columns:1fr}
+  .console .left{padding:22px}
+  .console .right{padding:22px;min-height:280px}
+  .row{grid-template-columns:52px 1fr;gap:16px;padding:26px 24px}
+  .row .idx{font-size:1.8rem}
+  .row .limit{grid-column:2}
+  .defeats{grid-template-columns:1fr}
+  .docrow{grid-template-columns:1fr auto;padding:20px 2px}
+  .docrow .d{grid-column:1/-1}
+  .docslist{padding:6px 20px}
+  .bar-row{grid-template-columns:76px 1fr 104px}
+  .tablewrap{padding:4px 18px 12px}
+  .brand{font-size:1.05rem}
+  .head-cta .cta-btn{display:none}
+  .smart-card{padding:26px 24px}
+}
+@media (forced-colors:active){
+  body,header,footer,.plate,.scene-pin,.heronum,.console,.tablewrap,.smart-card,.row,.defeat,.docslist,.docbody,.spec-grid>div{
+    background:Canvas;color:CanvasText;box-shadow:none;border:1px solid CanvasText}
+  h1 .l2,.foot-word em,.brand em{color:CanvasText}
+  .cta-btn,.btn.primary,.chip[aria-pressed=true],.measure-btn{border:1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="nav">
+  <a class="brand" href="../pt.html#docs"><i aria-hidden="true"></i>Dynamis&nbsp;<em>Quantum</em></a>
+  <nav class="topnav" aria-label="Sections"><a href="../pt.html#docs">← Dynamis Quantum · Documentação</a><a class="lang" href="refutations.html">EN</a></nav>
+  <div class="head-cta"><a class="lang" href="refutations.html">EN</a></div>
+</div></header>
+<main id="conteudo" class="solid"><section class="docmain"><div class="wrap">
+<article class="docbody"><h1 id="dynamis-quantum-registro-de-refuta-es">Dynamis Quantum — Registro de refutações</h1>
+<p>Autor: Kauê Cerqueira Martins Campos. Licença: MIT. Versão em inglês: <a href="refutations.pt.html">refutations.md</a>.</p>
+<p>Este é o registro público de técnicas, afirmações e números que foram tentados neste produto, medidos e <strong>rejeitados, retratados ou mantidos fora dos defaults</strong> porque a medição não os sustentou. Ele existe para que qualquer afirmação feita em outro lugar deste projeto possa ser conferida contra um histórico de afirmações que falharam.</p>
+<p>Regras deste registro:</p>
+<ul><li>Cada entrada diz o que foi prometido (com a fonte — afirmação de paper é rotulada como afirmação daquele paper, não como fato), o que foi medido aqui, o veredito e a consequência no produto.</li><li>Os números são copiados dos registros de medição deste repositório (entradas do CHANGELOG e seções do README, datadas). As condições de medição (máquina, seeds, tamanhos) são declaradas ou apontadas; número sem condições não é evidência.</li><li>&quot;Refutado&quot; significa refutado <strong>neste produto, no regime medido</strong>. Não é afirmação de que a técnica esteja errada em todo lugar.</li><li>Código refutado que fica na árvore fica para a refutação reproduzir, atrás de opt-in ou flag explícita de reprodução, nunca como default.</li></ul>
+<p>Máquina de desenvolvimento da maioria das medições: VM com ~4 CPUs e 7,8 GiB de RAM (alvo de projeto: laptop comum de 8 GB, só CPU).</p>
+<hr>
+<h2 id="1-quantum-natural-muon-qnm-refutado-n-o-adotado-2026-12-11">1. Quantum Natural Muon (QNM) — refutado, não adotado (2026-12-11)</h2>
+<ul><li><strong>Prometido (afirmação do paper):</strong> Do &amp; Nguyen, arXiv:2611.10105 — QAOA MaxCut n = 10, p = 3, gaps Adam 0,4625 → QNM-gate 0,01451 (−96,9%), VQE TFIM −80,3% vs Adam, Iris +3,7 p.p. / +5,4 p.p.</li><li><strong>Medido aqui:</strong> 81 runs, 3 seeds cada, mais checagem de sensibilidade com 5 streams (CHANGELOG, &quot;Focused round — item 1&quot;, 2026-12-11). QAOA, hiperparâmetros do paper, 180 passos: gap médio do Adam 0,087; QNM-gate (métrica SPSA) média 6,4e-05 — mas, com init fixa, 5 streams de métrica dão gaps 0,261, 0,00017, 0,261, 0,261, 0,00077: loteria de ruído. Com QFIM exata, QNM-gate-exact (média 0,108) é pior que QNG-exact (0,0261) em 3/3 seeds — a mistura polar atrapalha depois do pré-condicionamento de Fisher exato aqui. VQE TFIM n = 8: erro médio QNM-layer 0,500 vs Adam 0,260, pior nas 3 seeds. Iris: setosa +1,5 p.p. (paper: +3,7 p.p.), versicolor −1,1 p.p. (paper: +5,4 p.p.). O mecanismo dispara (número de condição cai, ex. 4,10 → 2,45), mas não vira gap melhor. Ressalva registrada: o paper não publica grafo/pesos/init do QAOA, então foi usada uma instância nova do mesmo formato.</li><li><strong>Veredito:</strong> os ganhos do paper não reproduzem neste produto.</li><li><strong>Consequência:</strong> QNM <strong>não adotado, nem opt-in</strong>. <code>build_optimizer</code> recusa <code>&quot;qnm&quot;</code>/<code>&quot;muon&quot;</code> sem a flag explícita de reprodução <code>{&quot;allow_refuted&quot;: True}</code>; as classes ficam em <code>python/qforge/training.py</code> para a refutação reproduzir.</li></ul>
+<h2 id="2-features-estruturais-do-oracle-como-coordenadas-k-nn-refutado-2026-12-11">2. Features estruturais do oracle como coordenadas k-NN — refutado (2026-12-11)</h2>
+<ul><li><strong>Prometido (hipótese interna):</strong> adicionar oito features estruturais baratas (componentes do grafo de interação, Clifford/contagem de T, cone de luz, profundidade de emaranhamento, limitante de corte) como coordenadas extras do k-NN do oracle melhoraria a predição de método.</li><li><strong>Medido aqui:</strong> conjunto leave-one-circuit-out de 50 grupos, baseline 49/50 (CHANGELOG, &quot;Focused round — item 3&quot;, 2026-12-11). As oito coordenadas juntas: <strong>46/50</strong>; fração do cone sozinha 45/50; cruzamento de corte sozinho 48/50; contagem de T pós-ZX sozinha 48/50; componentes sozinhos 49/50. As coordenadas puxam circuitos de grade para <code>pauli</code> (cones pequenos) e para longe de <code>peps</code>, o vencedor medido deles.</li><li><strong>Veredito:</strong> refutado como coordenadas.</li><li><strong>Consequência:</strong> as features são expostas como análise (<code>structural_features</code> em toda predição) e ligadas como <em>regra</em> estrutural (Clifford + sem portas de medição + 12 ≤ n ≤ 20 → <code>pauli</code>), que levou o leave-one-out a 50/50. O k-NN não as usa como coordenadas.</li></ul>
+<h2 id="3-unraveling-projector-do-mcwf-afirma-o-de-20-refutado-2026-12-12">3. Unraveling projector do MCWF (afirmação de ~20×) — refutado (2026-12-12)</h2>
+<ul><li><strong>Prometido (afirmação de preprint):</strong> unraveling projector (remix de T2) de trajetórias quânticas com ganho de ~20× na variância do estimador.</li><li><strong>Medido aqui:</strong> revalidado contra referências exatas Pauli/density em n = 8/10/12, 16 seeds × 500 trajetórias (CHANGELOG, &quot;Focused round item 5 — MCWF trajectories&quot;, 2026-12-12). A variância do projector é <strong>1,1–6,4× maior</strong> que a do unraveling jump em todo regime testado (3,6× em ruído só-T2).</li><li><strong>Veredito:</strong> refutado para observáveis Z neste produto/regime; o ganho de ~20× não reproduziu.</li><li><strong>Consequência:</strong> fica atrás da opção só para reprodução, não recomendado; o default segue <code>jump</code>. (O unraveling analog mediu variância 2,6× menor em ruído só-T1, mas 1,2–1,7× maior sob T1+T2 forte, então é opt-in com escopo, não default.)</li></ul>
+<h2 id="4-svd-randomizado-na-varredura-de-fronteira-do-peps-refutado-2026-12-12">4. SVD randomizado na varredura de fronteira do PEPS — refutado (2026-12-12)</h2>
+<ul><li><strong>Prometido (hipótese interna):</strong> trocar o SVD exato da varredura boundary-MPS por SVD randomizado (sketch k+8, uma iteração de potência) aceleraria a contração PEPS.</li><li><strong>Medido aqui:</strong> os tamanhos reais de SVD no produto são no máximo 16384 entradas (equivalente a 128×128, 6×6 L4 R = 32). O protótipo perdeu para o SVD exato faer do produto em <strong>todo</strong> tamanho testado: 64×64 k = 16, 6,24 ms vs 1,29 ms (0,21×); 128×128 k = 32, 31,7 vs 5,48 ms (0,17×); 256×256 k = 32, 104 vs 30,8 ms (0,30×); 512×256 k = 64, 277 vs 48,7 ms (0,18×); 1024×512 k = 64, 735 vs 341 ms (0,46×), com erro quase ótimo. Ressalva declarada: a álgebra do sketch do protótipo é nalgebra, não GEMM faer, então um RSVD com GEMM faer poderia diferir em tamanhos grandes — mas nos tamanhos do produto o SVD exato é sub-ms e o overhead domina de qualquer jeito (CHANGELOG, &quot;Focused round item 6 — PEPS&quot;, 2026-12-12).</li><li><strong>Veredito:</strong> refutado para este produto.</li><li><strong>Consequência:</strong> não implementado; nenhum código adotado.</li></ul>
+<h2 id="5-expoente-de-bevins-0-375-para-stabilizer-rank-examinado-n-o-adotado-2026-12-10">5. Expoente de Bevins 0,375 para stabilizer rank — examinado, não adotado (2026-12-10)</h2>
+<ul><li><strong>Prometido (afirmação de preprint):</strong> Bevins, arXiv:2610.17500 — expoente de stabilizer rank γ_T ≤ 3/8 = 0,375, mais apertado que o 0,3963 de Qassim et al. (arXiv:2106.07740) usado pelo oracle.</li><li><strong>Conferido aqui:</strong> na fonte primária (arXiv:2610.17500v1, §I e §V; documentado em <code>crates/qforge-core/src/zx_rank.rs</code>). O |T⟩ de Bevins é o estado mágico <strong>face-center</strong> (órbita Clifford T-type); este simulador decompõe o estado <strong>equatorial</strong> (|0⟩ + e^{iπ/4}|1⟩)/√2 que uma porta T injeta (órbita H-type). O expoente é invariante de órbita, e o paper diz que não separa os expoentes T-type e H-type. Nenhuma prova no paper limita o expoente H-type por 3/8. Em t pequeno a contagem exata de Bevins também é pior que a implementada (t = 14: 192 vs 54 termos; só fica abaixo para todo t ≥ 95).</li><li><strong>Veredito:</strong> o limitante não transfere para este motor; adotar 0,375 subestimaria o rank do estado realmente decomposto, sem prova atrás.</li><li><strong>Consequência:</strong> o oracle mantém 0,396 (provado para o estado equatorial); <code>bevins_term_count</code> existe só como contagem de referência documentada para a decisão poder ser reconferida, e nunca é usado pelo simulador, pela checagem de recusa ou pelo oracle. Revisitar se γ_H ≤ 3/8 for provado para a órbita H-type.</li></ul>
+<h2 id="6-bp-tn-e-gpeps-do-peps-como-ganhos-refutados-2026-12-10">6. BP-TN e gPEPS do PEPS como ganhos — refutados (2026-12-10)</h2>
+<ul><li><strong>Prometido (literatura):</strong> contração por belief propagation (BP-TN) e PEPS com gauge (gPEPS) venceriam a contração boundary-MPS.</li><li><strong>Medido aqui:</strong> BP-TN exato e empatado com boundary-MPS em L1/L2 (0,2–1,2 ms/amplitude); em L3 o BP <strong>quebra</strong> — não converge em 2 de 3 bitstrings, ~30% de erro relativo quando converge — enquanto o boundary-MPS segue exato. gPEPS: 1,7× melhor num ponto medido, 250× pior noutro (registro de medição no plano do projeto, F3-PEPS, 2026-12-10; consequência registrada em README/CHANGELOG).</li><li><strong>Veredito:</strong> BP-TN não vence o boundary-MPS em nada medido; gPEPS não é ganho confiável.</li><li><strong>Consequência:</strong> ambos só opt-in (<code>peps_bp</code>, <code>peps_gpeps</code>), gPEPS desencorajado, boundary-MPS segue default. Full update / CTMRG / fitting variacional não foram implementados — onde o boundary-MPS é exato, nada falta; onde o BP falha, o boundary-MPS já resolve. (O estimador de Bethe/MP-BP posterior é outro método — sem mensagens rank-1 — adotado opt-in e com escopo; ver <a href="limitations.pt.html">limitations.pt-BR.md</a>.)</li></ul>
+<h2 id="7-1292-1878-menos-opera-es-do-nestopt-retratado-2026-12-11">7. &quot;1292–1878× menos operações&quot; do NestOpt — retratado (2026-12-11)</h2>
+<ul><li><strong>O que foi afirmado internamente:</strong> uma docstring inicial dizia que o NestOpt usava &quot;1292–1878× menos multiply-adds fatiados que o min-fill&quot; na grade 5×5 L8.</li><li><strong>O que a verificação achou:</strong> aquela razão dividia os 2,47e13 ops de uma réplica Python descartada pelos ops fatiados do NestOpt. A réplica não tinha a regra de decréscimo estrito do planejador do produto; o planejador min-fill do produto <strong>não produz plano nenhum</strong> naquela grade (o pico vivo trava em ~206 GB depois de uma fatia e ele recusa). Razão contra um plano que não existe não é speedup (CHANGELOG, &quot;Focused round — item 2&quot;, 2026-12-11, rodada de correção).</li><li><strong>Veredito:</strong> a razão está retratada e não deve ser citada.</li><li><strong>Consequência:</strong> a afirmação honesta é <em>viabilidade</em>: o NestOpt planeja a grade 5×5 L8 em k = 7 fatias, 8.744.570.112 ops, pico vivo de 27.278.624 bytes, planejamento de 4,5% da execução estimada — verificado uma vez ponta a ponta contra a amplitude do statevector (parede 293,2 s, |Δ| = 7,33e-20). NestOpt é opt-in, nunca no <code>Auto</code>, e uma regra de runtime só usa o plano dele quando os ops fatiados vencem o min-fill <strong>e</strong> o planejamento total é ≤ 10% da execução estimada; em todo o resto medido (denso, cadeia, QAOA, grades menores) ele perde ou falha nessa regra, e o min-fill executa, declarado.</li></ul>
+<h2 id="8-objetivos-do-kernel-qu-ntico-trein-vel-nenhum-vence-o-kernel-fixo-aqui-2026-12-09-10">8. Objetivos do kernel quântico treinável — nenhum vence o kernel fixo aqui (2026-12-09/10)</h2>
+<ul><li><strong>Prometido (literatura/interno):</strong> treinar o kernel do feature map ZZ (alignment, margin/hinge, dual, Distance Loss — Nguyen et al., arXiv:2607.12487 Eq. 7 — e Log-Likelihood Loss, Eq. 13) venceria o kernel fixo.</li><li><strong>Medido aqui:</strong> moons/circles, seed 42, QSVC (CHANGELOG, accuracy core item 4, 2026-12-09; Faixa 2, 2026-12-10). O hinge conserta a falha do alignment com folga (média de 16 runs: fixo 0,864 / hinge 0,865 / alignment 0,744), mas não vence o kernel fixo de forma consistente (ganha em moons, perde em circles) — <strong>gate estrito falhou, reportado como tal</strong>. Distance Loss: média 0,774 vs fixo 0,841 em 4 casos, falha como o alignment. Log-Likelihood é <strong>degenerado por prova</strong> neste map (toda amplitude tem módulo 2^(−n/2) para todo θ; loss identicamente 2·ln 2 ≈ 1,3863, gradiente exatamente zero — o run é um no-op que devolve o kernel fixo).</li><li><strong>Veredito:</strong> neste regime, o kernel treinável não tem objetivo que melhore o kernel fixo.</li><li><strong>Consequência:</strong> o caminho de kernel fica kernel fixo + ajuste de bandwidth; hinge/distance/loglik ficam opt-in; objetivo default inalterado.</li></ul>
+<h2 id="9-ajuste-de-bandwidth-do-kernel-de-fidelidade-refutado-em-moons-2026-12-09">9. Ajuste de bandwidth do kernel de fidelidade — refutado em moons (2026-12-09)</h2>
+<ul><li><strong>Prometido (interno):</strong> ajustar a escala do kernel de fidelidade por grade de validação melhoraria a acurácia de teste, como fez no kernel projetado (moons 0,96 → 1,00 ajustado; multi-seed 0,9800 ± 0,0163 vs 0,9267 ± 0,0411).</li><li><strong>Medido aqui:</strong> moons/fidelidade ajustado <strong>0,96 vs 1,00 sem ajuste</strong> — a validação escolheu escala = 1,5 e o teste piorou; a curva de fidelidade é não-monotônica com pico afiado (acurácia de validação colapsa para 0,520 em escala = 3,0). Circles: empates dos dois lados (0,82 = 0,82 projetado, 0,78 = 0,78 fidelidade) (CHANGELOG, accuracy core item 5, 2026-12-09).</li><li><strong>Veredito:</strong> refutado para o kernel de fidelidade neste regime; o ganho do kernel projetado é real e fica.</li><li><strong>Consequência:</strong> o ajuste de bandwidth continua disponível com o default sem ajuste sempre avaliado; nenhuma afirmação de que ajustar o kernel de fidelidade ajuda.</li></ul>
+<h2 id="10-ansatz-identity-block-amplitude-encoding-ansatz-equivariante-refutados-como-ganhos-de-acur-cia-2026-12-10">10. Ansatz identity-block, amplitude encoding, ansatz equivariante — refutados como ganhos de acurácia (2026-12-10)</h2>
+<ul><li><strong>Prometido (literatura):</strong> inicialização identity-block (treinabilidade), amplitude encoding (compressão de qubits como acurácia) e ansätze equivariantes / group averaging melhorariam a acurácia de QML.</li><li><strong>Medido aqui</strong> (seed 42, splits 75/25; registros de medição no plano do projeto, F2-IDBLK / F2-AMP / item equivariante, 2026-12-10): os ganhos single-seed do identity-block (moons 0,94, iris 0,8611, digits 0,3733) morrem na repetição multi-seed (gaps +1,3/+1,3/−0,9 p.p., todos dentro de um desvio-padrão), e o mecanismo prometido não se verifica (menos direções vivas de gradiente que o ansatz baseline). Amplitude encoding: moons 0,68 (vs angle 0,74/0,92), digits nativo 0,1556 (vs 0,3222), digits-64 0,2289 vs logística 0,9644 — a clássica vence toda configuração. Ansatz equivariante sozinho perde em tudo (moons −10 p.p., iris −22,2 p.p., digits −14,9 p.p., circles −12 p.p. vs o ansatz baseline); group averaging só ajuda quando o grupo é simetria verdadeira do problema (circles rotations4: 0,60 → 0,86) e atrapalha fora disso (digits −16,0 p.p. a 8× custo; o +9,6 p.p. da literatura não reproduziu em digits PCA-8).</li><li><strong>Veredito:</strong> refutados como ganhos gerais de acurácia.</li><li><strong>Consequência:</strong> os três ficam opt-in, nunca defaults; amplitude encoding fica porque a compressão de qubits é real, nunca como argumento de acurácia.</li></ul>
+<h2 id="11-amostragem-multinomial-1-000-n-o-se-aplica-a-este-motor">11. &quot;Amostragem multinomial &gt;1.000×&quot; — não se aplica a este motor</h2>
+<ul><li><strong>Prometido (afirmação de paper, contra outra baseline):</strong> amostragem multinomial &gt;1.000× mais rápida que o caminho de primitivas do Qiskit contra o qual foi comparada.</li><li><strong>Medido aqui:</strong> contra este motor Rust, o ganho máximo medido é <strong>8,43×</strong> (n = 20, S = 10^6) (README, &quot;Honest status&quot;).</li><li><strong>Veredito:</strong> o número de mil vezes é propriedade da outra baseline, não deste produto.</li><li><strong>Consequência:</strong> a amostragem fica (é ganho real e destrava shots out-of-core) e é descrita só com o número medido.</li></ul>
+<h2 id="12-spd-na-escala-do-paper-127-qubits-n-o-reproduzido">12. SPD na escala do paper (127 qubits) — não reproduzido</h2>
+<ul><li><strong>Prometido (afirmação do paper):</strong> propagação de Pauli truncada em 127 qubits.</li><li><strong>Medido aqui:</strong> escala máxima medida n = 30, só por escada de convergência, sem referência exata; Heisenberg n = 8 ganho zero, n = 12 com ε = 1e-3 ~1× (a poda corta termos finais, não o trabalho intermediário); ε = 1e-2 perde a meta de 1% de erro (2,6% kicked Ising, 1,15% Heisenberg) (README, Phase B).</li><li><strong>Veredito:</strong> escala do paper não reproduzida neste produto; os ganhos medidos do método têm escopo (kicked Ising n = 12/20: 3,5–3,7× / 2,6–2,7× com ε = 1e-3 e 0,53% de erro).</li><li><strong>Consequência:</strong> o SPD é apresentado com o regime medido e a massa descartada declarada, nunca com a contagem de qubits do paper.</li></ul>
+<h2 id="13-lucj-52-72-qubits-e-zx-50-qubits-1-400-t-n-o-reproduzidos-ponta-a-ponta">13. LUCJ 52–72 qubits e ZX 50 qubits / 1.400 T — não reproduzidos ponta a ponta</h2>
+<ul><li><strong>Prometido (afirmações da literatura):</strong> circuitos LUCJ em 52–72 qubits com precisão numérica; simplificação ZX + stabilizer rank em 50 qubits / 1.400 portas T em minutos.</li><li><strong>Medido aqui:</strong> não existe circuito LUCJ neste repositório e nenhuma definição reconstruível foi achada na literatura consultada, então a afirmação nem pôde ser montada honestamente; um proxy declarado (brick-wall 2-D local de 52 qubits) foi medido no lugar. No ZX: a simplificação é rápida (~0,2 s para 50q/1400T, t 1400 → 1066), mas o rank precisa de ~10^138 termos e recusa; o elo que falta é extração diagrama→tableau mais gadget rules (README, Phase C).</li><li><strong>Veredito:</strong> nenhuma das duas afirmações é reproduzida ou afirmada por este produto.</li><li><strong>Consequência:</strong> ambas documentadas como lacunas honestas; os motores recusam com números em vez de insinuar a escala.</li></ul>
+<h2 id="14-nested-dissection-e-ordenamento-beam-para-contra-o-refutados">14. Nested dissection e ordenamento beam para contração — refutados</h2>
+<ul><li><strong>Prometido (interno/literatura):</strong> ordenamentos de contração por nested dissection e beam search venceriam o min-fill.</li><li><strong>Medido aqui:</strong> nested dissection é <strong>1,2×–4,25×10^9× pior</strong> em pico que o min-fill nos 11 circuitos medidos (níveis BFS em grafos de índices de rede de tensores são gordos — tipo expansor, sem separador pequeno). Beam sozinho perde 1,8–31,8× para o min-fill; a busca completa empata exatamente com o min-fill nos 7 circuitos, e ponta a ponta num laptop é 11× (grade), 21× (denso), 23× (QAOA) mais lenta que o min-fill pelo mesmo resultado — planejar custa mais do que economiza em tudo que foi medido (README, Phase B / mitigation round).</li><li><strong>Veredito:</strong> refutados como defaults e como ganhos.</li><li><strong>Consequência:</strong> min-fill segue o ordenamento; a busca fica só como cross-check de correção e valor de opção, atrás da regra de segurança dela.</li></ul>
+<h2 id="15-base-adaptativa-bass-4-menos-mem-ria-do-qdao-roteamento-85-n-o-reproduzidos">15. Base adaptativa BASS, &quot;4× menos memória&quot; do QDAO, roteamento ~85× — não reproduzidos</h2>
+<ul><li><strong>Base adaptativa BASS:</strong> 0 rotações aceitas em 28 eventos em Ising (22× mais lenta, ganho zero); em X-Ising o ganho de frame evapora na conversão obrigatória de volta (fidelidade final 0,068 vs 0,057 a 59× o tempo). Refutada (README, Phase B).</li><li><strong>QDAO:</strong> o &quot;4× menos memória&quot; do paper não reproduziu e não é afirmado; os ganhos medidos têm escopo de circuitos com localidade (cadeia local-20: 100,00× menos bytes escritos, bit-idêntico; spread-20: exatamente 1,00×, veredito <code>partitions_well = false</code>).</li><li><strong>Speedup de roteamento:</strong> a afirmação de ~85× valia para o caminho variacional multi-observável, não para o classificador de um observável; o ganho de roteamento medido aí é ~2× (1,88×/2,75×/2,03×).</li></ul>
+<h2 id="16-corre-es-de-n-meros-nossos-anteriores">16. Correções de números nossos anteriores</h2>
+<ul><li><strong>Expoente de stabilizer rank 0,47 → 0,396</strong> (2026-12-08): o oracle usava originalmente o 2^(0,47t) de Bravyi et al.; Qassim et al. provam α ≤ 0,3963 para o estado equatorial. Corrigido em todo lugar, movendo a fronteira de viabilidade de t ≤ 42 para t ≤ 50. A decomposição cat-chain posterior realiza o expoente (medido: 9,99× menos termos em t = 100, fronteira 44 → 48 — não os 11× / 50 estimados primeiro).</li><li><strong>Expoente implementado era 0,4308, não 0,3963</strong> (Phase C): antes de o cat-chain entrar, o expoente realizado do simulador de rank era 0,4308 enquanto o oracle estimava com 0,396; isso foi declarado no README em vez de deixar a estimativa posar de implementação.</li><li><strong>Tamanho da CLI &quot;2,2 MB&quot; → 6.516.304 bytes</strong> (2026-12-12): número velho do README, corrigido em EN/PT quando o pipeline instalável mediu o binário real.</li><li><strong>Direção do erro chain-16 do oracle</strong> (2026-12-11): um brief interno enunciava o erro chain-16 do oracle ao contrário; os dados mostram que ele previa <code>stabilizer</code> enquanto o método mais rápido medido é <code>pauli</code> (5,712 ms vs 62,701 ms). O registro foi corrigido para os dados.</li></ul>
+<h2 id="n-o-refutado-explicitamente-n-o-medido">Não refutado — explicitamente não medido</h2>
+<p>Isto está aberto, e é rotulado como não medido onde quer que apareça, para não ser confundido com resultado:</p>
+<ul><li><strong>Ganho do Ask + LLM local:</strong> a integração está pronta e com travas de segurança; o ganho com um modelo local real não foi medido (não há modelo no ambiente de desenvolvimento). Baseline só-regras: 33,3% de intenção no topo / 23,8% utilizável em 42 paráfrases.</li><li><strong>Performance cabeça-a-cabeça contra outros simuladores</strong> (Aer, qsim, Qulacs…) no mesmo hardware CPU: ainda não existe benchmark público reproduzível, então nenhuma afirmação de paridade ou superioridade é feita. Ver <a href="comparison.pt.html">comparison.pt-BR.md</a>.</li><li><strong>Escala do estabilizador no regime QEC</strong> (milhares de qubits, milhões de portas, ecossistema de decodificadores): não medida contra cargas tipo Stim; nenhuma equivalência é afirmada.</li></ul></article>
+</div></section></main>
+<footer><div class="wrap footer-grid">
+  <p><strong style="color:var(--text)">Dynamis Quantum — © 2026 Kauê Cerqueira Martins Campos · Licença MIT</strong></p>
+  <p class="mono" style="font-size:.85rem">v0.1.0 · prévia, não é release · limites declarados</p>
+</div></footer>
+</body>
+</html>
